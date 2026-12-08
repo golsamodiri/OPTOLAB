@@ -1,0 +1,1085 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OptoLab | Mission 01 — The Blue Light Mystery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <div class="ambient-glow glow-one"></div>
+    <div class="ambient-glow glow-two"></div>
+
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✳</span><span>OPTOLAB</span></div>
+      <div class="mission-label" id="missionLabel">MISSION 01 <i></i> THE BLUE LIGHT MYSTERY</div>
+    </header>
+
+    <!-- INTRO -->
+    <section class="intro scene active" id="introScene" aria-label="Meet Peter Hegemann">
+      <div class="intro-copy">
+        <div class="eyebrow">A SCIENTIFIC DISCOVERY BEGINS</div>
+        <h1>Every discovery<br><em>starts with a question.</em></h1>
+        <p class="intro-subtitle">Enter the laboratory. Follow the light.</p>
+      </div>
+
+      <div class="scientist-stage">
+        <div class="portrait-halo"></div>
+        <img class="peter-portrait" src="https://upload.wikimedia.org/wikipedia/commons/c/c6/Peter_Hegemann.jpg" alt="Peter Hegemann">
+        <div class="scientist-name">Peter Hegemann</div>
+        <div class="institute">Max Planck Institute for Biochemistry<br>in Martinsried</div>
+      </div>
+
+      <button class="start-button" id="startButton">START <span>→</span></button>
+      <div class="bottom-hint">A JOURNEY FROM ALGAE TO NEURONS</div>
+    </section>
+
+    <!-- PETER'S INTRODUCTION -->
+    <section class="story-scene scene" id="storyScene" aria-label="Peter's introduction">
+      <div class="story-scientist">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c6/Peter_Hegemann.jpg" alt="Peter Hegemann">
+        <div class="mini-name">Peter Hegemann</div>
+      </div>
+
+      <div class="parchment speech-paper" id="introPaper">
+        <span class="paper-pin"></span>
+        <div class="paper-kicker">PETER HEGEMANN</div>
+        <p>Welcome to my lab! You are my assistant. Together, we're going to investigate a fascinating question:</p>
+        <h2>How do green algae respond to light?</h2>
+        <div class="paper-signature">— Peter</div>
+        <button class="next-button" id="nextButton">NEXT <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- FIRST EXPERIMENT -->
+    <section class="experiment-scene scene" id="experimentScene" aria-label="Algae light experiment">
+      <div class="experiment-heading">
+        <div class="eyebrow">THE FIRST EXPERIMENT</div>
+        <h1>Which light will guide the algae?</h1>
+        <p>Choose a light source and observe what happens.</p>
+      </div>
+
+      <div class="experiment-layout">
+        <div class="dish-column">
+          <div class="dish-wrap">
+            <div class="dish-rim"></div>
+            <div class="petri-dish" id="petriDish">
+              <div class="dish-gloss"></div>
+              <div class="algae-field" id="algaeField" aria-label="Green Chlamydomonas algae culture"></div>
+              <div class="dish-shimmer"></div>
+            </div>
+          </div>
+          <div class="dish-caption">Chlamydomonas</div>
+          <div class="dish-subcaption">GREEN ALGAE CULTURE</div>
+        </div>
+
+        <aside class="light-controls">
+          <div class="control-title">CHOOSE A LIGHT</div>
+          <button class="light-choice red-choice" id="redButton">
+            <span class="light-icon red-icon"><i></i></span>
+            <span><strong>RED LIGHT</strong><small>Test the red wavelength</small></span>
+            <b class="choice-arrow">↗</b>
+          </button>
+          <button class="light-choice blue-choice" id="blueButton">
+            <span class="light-icon blue-icon"><i></i></span>
+            <span><strong>BLUE LIGHT</strong><small>Test the blue wavelength</small></span>
+            <b class="choice-arrow">↗</b>
+          </button>
+          <div class="control-footnote">Select one light source to begin.</div>
+        </aside>
+      </div>
+
+      <div class="light-beam" id="lightBeam" aria-hidden="true"></div>
+
+      <div class="scientist-mini">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c6/Peter_Hegemann.jpg" alt="Peter Hegemann">
+        <span>Peter Hegemann</span>
+      </div>
+
+      <div class="parchment result-paper hidden" id="resultPaper" role="status" aria-live="polite">
+        <span class="paper-pin"></span>
+        <div class="paper-kicker">LAB NOTE</div>
+        <p id="resultText"></p>
+        <button class="next-button result-next hidden" id="hypothesisNextButton">NEXT <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- HYPOTHESIS QUESTION -->
+    <section class="hypothesis-scene scene" id="hypothesisScene" aria-label="Choose your hypothesis">
+      <div class="hypothesis-header">
+        <div class="eyebrow">THINK LIKE A SCIENTIST</div>
+        <h1>Choose your hypothesis</h1>
+        <p>WHAT MAKES THE ALGAE MOVE TOWARD LIGHT?</p>
+      </div>
+
+      <div class="hypothesis-options">
+        <button class="hypothesis-option" data-answer="A">
+          <span class="option-letter">A</span>
+          <span>Chlorophyll absorbs light for photosynthesis and directly guides the algae's movement.</span>
+        </button>
+        <button class="hypothesis-option" data-answer="B">
+          <span class="option-letter">B</span>
+          <span>A light-sensitive protein detects the light and helps trigger the algae's movement.</span>
+        </button>
+        <button class="hypothesis-option" data-answer="C">
+          <span class="option-letter">C</span>
+          <span>Blue light warms the water, creating currents that carry the algae toward the light.</span>
+        </button>
+      </div>
+
+      <div class="parchment hypothesis-feedback hidden" id="hypothesisFeedback" role="status" aria-live="polite">
+        <span class="paper-pin"></span>
+        <div class="paper-kicker">PETER HEGEMANN</div>
+        <p id="hypothesisFeedbackText"></p>
+        <button class="next-button hidden" id="zoomNextButton">NEXT <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- EXPERIMENT DESIGN QUESTION -->
+    <section class="hypothesis-scene scene" id="testQuestionScene" aria-label="How would you test the protein hypothesis?">
+      <div class="hypothesis-header">
+        <div class="eyebrow">DESIGN THE EXPERIMENT</div>
+        <h1>How would you test your idea?</h1>
+        <p>HOW CAN WE TEST WHETHER A LIGHT-SENSITIVE PROTEIN IS INVOLVED?</p>
+      </div>
+
+      <div class="hypothesis-options" id="testOptions">
+        <button class="hypothesis-option" data-test-answer="A">
+          <span class="option-letter">A</span>
+          <span>Block the light and see whether the algae stop swimming.</span>
+        </button>
+        <button class="hypothesis-option" data-test-answer="B">
+          <span class="option-letter">B</span>
+          <span>Change the light intensity and measure how quickly the algae grow.</span>
+        </button>
+        <button class="hypothesis-option" data-test-answer="C">
+          <span class="option-letter">C</span>
+          <span>Identify a light-sensitive protein and check its function using electrophysiological techniques.</span>
+        </button>
+      </div>
+
+      <div class="parchment hypothesis-feedback hidden" id="testFeedback" role="status" aria-live="polite">
+        <span class="paper-pin"></span>
+        <div class="paper-kicker">PETER HEGEMANN</div>
+        <p id="testFeedbackText"></p>
+        <button class="next-button hidden" id="cellZoomNextButton">NEXT <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- CELL ZOOM -->
+    <section class="cell-zoom-scene scene" id="cellZoomScene" aria-label="Inside a Chlamydomonas cell">
+      <div class="cell-zoom-heading">
+        <div class="eyebrow">ZOOM IN • FOLLOW THE LIGHT</div>
+        <h1>Where could the light sensor be?</h1>
+        <p>Let's take a closer look at the <em>Chlamydomonas</em> cell.</p>
+      </div>
+
+      <div class="cell-visual-stage">
+        <div class="cell-art-wrap">
+          <svg class="algae-cell-art" viewBox="0 0 620 430" role="img" aria-label="Illustration of a Chlamydomonas cell with its eyespot highlighted">
+            <defs>
+              <radialGradient id="cellFill">
+                <stop offset="0" stop-color="#b5e7a0" stop-opacity=".30"/>
+                <stop offset=".78" stop-color="#49a66b" stop-opacity=".20"/>
+                <stop offset="1" stop-color="#a8f1c9" stop-opacity=".06"/>
+              </radialGradient>
+              <linearGradient id="chloro">
+                <stop stop-color="#48b66c"/>
+                <stop offset="1" stop-color="#176a4b"/>
+              </linearGradient>
+              <filter id="cellGlow"><feGaussianBlur stdDeviation="7"/></filter>
+            </defs>
+
+            <path d="M270 170 C180 120 100 80 25 48" fill="none" stroke="#9cecff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+            <path d="M280 190 C170 175 95 160 20 145" fill="none" stroke="#9cecff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+            <path d="M280 210 C170 235 95 260 20 290" fill="none" stroke="#9cecff" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+            <ellipse cx="315" cy="218" rx="190" ry="145" fill="url(#cellFill)" stroke="#a5f2d2" stroke-width="5"/>
+            <ellipse cx="315" cy="218" rx="180" ry="136" fill="none" stroke="#d3ffe9" stroke-width="1.5" opacity=".45"/>
+            <path d="M210 133 C255 90 390 100 430 185 C458 246 405 322 325 343 C245 354 170 296 160 220 C155 184 175 151 210 133Z" fill="url(#chloro)" opacity=".9"/>
+            <path d="M214 145 C250 120 282 125 300 150 C320 180 292 218 315 246 C335 273 390 264 414 292" fill="none" stroke="#a8e77a" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+            <ellipse cx="340" cy="218" rx="39" ry="31" fill="#b9d9ed" opacity=".9" stroke="#e7f7ff" stroke-width="3"/>
+            <circle cx="340" cy="218" r="12" fill="#6086a4" opacity=".7"/>
+            <ellipse cx="185" cy="199" rx="24" ry="13" transform="rotate(-28 185 199)" fill="#ff8b42" stroke="#ffd18b" stroke-width="5"/>
+            <ellipse cx="185" cy="199" rx="36" ry="23" transform="rotate(-28 185 199)" fill="#ff9b3e" opacity=".18" filter="url(#cellGlow)"/>
+            <path d="M220 104 C180 55 160 25 150 7" fill="none" stroke="#a9edff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M240 96 C225 45 220 25 225 5" fill="none" stroke="#a9edff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M188 196 L110 150 L55 150" fill="none" stroke="#ffd18b" stroke-width="2" stroke-dasharray="5 6"/>
+            <circle cx="188" cy="196" r="5" fill="#fff1c8"/>
+            <text x="35" y="132" fill="#ffe1a9" font-size="18" font-weight="700">EYESPOT</text>
+            <path d="M185 222 L145 330 L80 330" fill="none" stroke="#a8f0d0" stroke-width="2" stroke-dasharray="5 6"/>
+            <text x="40" y="356" fill="#c9f7e3" font-size="15">Cell body</text>
+            <text x="250" y="408" fill="#b6d6ed" font-size="13" letter-spacing="2">CHLAMYDOMONAS</text>
+          </svg>
+        </div>
+
+        <div class="zoom-connector" aria-hidden="true">↗</div>
+
+        <div class="membrane-zoom-card">
+          <div class="zoom-label">A CLOSER LOOK</div>
+          <svg class="membrane-art" viewBox="0 0 420 250" role="img" aria-label="Magnified cell membrane with a light-sensitive channel protein">
+            <defs>
+              <linearGradient id="protein" x2="1">
+                <stop stop-color="#ffbd65"/>
+                <stop offset="1" stop-color="#ff7b47"/>
+              </linearGradient>
+            </defs>
+            <rect x="12" y="86" width="396" height="78" rx="18" fill="#4a9d91" opacity=".18"/>
+            <g fill="#7ed4c2" stroke="#c1f7e9" stroke-width="1.3">
+              <circle cx="25" cy="90" r="8"/><circle cx="55" cy="90" r="8"/><circle cx="85" cy="90" r="8"/>
+              <circle cx="115" cy="90" r="8"/><circle cx="145" cy="90" r="8"/><circle cx="175" cy="90" r="8"/>
+              <circle cx="205" cy="90" r="8"/><circle cx="235" cy="90" r="8"/><circle cx="265" cy="90" r="8"/>
+              <circle cx="295" cy="90" r="8"/><circle cx="325" cy="90" r="8"/><circle cx="355" cy="90" r="8"/>
+              <circle cx="385" cy="90" r="8"/>
+              <circle cx="25" cy="160" r="8"/><circle cx="55" cy="160" r="8"/><circle cx="85" cy="160" r="8"/>
+              <circle cx="115" cy="160" r="8"/><circle cx="145" cy="160" r="8"/><circle cx="175" cy="160" r="8"/>
+              <circle cx="205" cy="160" r="8"/><circle cx="235" cy="160" r="8"/><circle cx="265" cy="160" r="8"/>
+              <circle cx="295" cy="160" r="8"/><circle cx="325" cy="160" r="8"/><circle cx="355" cy="160" r="8"/>
+              <circle cx="385" cy="160" r="8"/>
+            </g>
+            <path d="M185 72 C164 91 168 108 180 123 C165 141 171 166 193 177 L228 177 C249 159 250 139 235 123 C251 103 244 85 225 72Z" fill="url(#protein)" stroke="#ffe0a5" stroke-width="3"/>
+            <path d="M205 78 L205 172" stroke="#fff2cf" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+            <path d="M205 18 L205 60" stroke="#73dfff" stroke-width="5" stroke-linecap="round"/>
+            <path d="M194 48 L205 63 L216 48" fill="none" stroke="#73dfff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="222" y="35" fill="#bcefff" font-size="13">Light</text>
+            <text x="265" y="119" fill="#ffe0b2" font-size="13" font-weight="700">Photoreceptor</text>
+            <path d="M252 123 L237 123" stroke="#ffe0b2" stroke-width="1.5"/>
+            <text x="18" y="218" fill="#b9d9ee" font-size="12" letter-spacing="1.5">CELL MEMBRANE</text>
+          </svg>
+          <p>Light-sensitive proteins in the eyespot region can detect light and help guide the cell's response.</p>
+        </div>
+      </div>
+
+      <div class="cell-zoom-footer">
+        <span>LIGHT DETECTION BEGINS AT THE EYESPOT</span>
+        <button class="next-button" id="cellZoomContinueButton">NEXT <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- HEGEMANN CONNECTS WITH NAGEL -->
+    <section class="connection-scene scene" id="connectionScene" aria-label="Peter Hegemann contacts Georg Nagel">
+      <div class="connection-peter">
+        <div class="connection-background connection-peter-background"></div>
+        <div class="connection-overlay"></div>
+        <div class="connection-scientist">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/c6/Peter_Hegemann.jpg" alt="Peter Hegemann">
+          <div class="connection-scientist-name" id="connectionPeterName">Peter Hegemann</div>
+          <div class="connection-institute-label">
+            MAX PLANCK INSTITUTE OF BIOCHEMISTRY<br>
+            MARTINSRIED, GERMANY
+          </div>
+        </div>
+        <div class="parchment connection-paper connection-thought-paper hidden" id="connectionThoughtPaper">
+          <span class="paper-pin"></span>
+          <div class="paper-kicker" id="connectionThoughtKicker">PETER HEGEMANN — THINKING</div>
+          <p id="connectionThoughtText"></p>
+        </div>
+        <div class="connection-lab-label">HEGEMANN'S LAB</div>
+      </div>
+
+      <div class="connection-nagel">
+        <div class="connection-background connection-nagel-background" role="img" aria-label="Georg Nagel's warm, brown-toned laboratory"></div>
+        <div class="connection-overlay"></div>
+        <div class="connection-scientist connection-nagel-scientist">
+          <img src="georg_nagel.jpg" alt="Georg Nagel" loading="eager">
+          <div class="connection-scientist-name" id="connectionNagelName">Georg Nagel</div>
+          <div class="connection-institute-label">
+            MAX PLANCK INSTITUTE OF BIOPHYSICS<br>
+            FRANKFURT AM MAIN
+          </div>
+        </div>
+        <div class="connection-lab-label">NAGEL'S LAB</div>
+      </div>
+
+      <div class="connection-divider"></div>
+      <div class="connection-phone hidden" id="connectionPhone" aria-hidden="true">
+        <span class="phone-ring"></span>
+        <span class="phone-icon">☎</span>
+      </div>
+
+      <div class="parchment connection-paper connection-dialogue-paper hidden" id="connectionDialoguePaper">
+        <span class="paper-pin"></span>
+        <div class="paper-kicker" id="connectionDialogueKicker">PETER HEGEMANN</div>
+        <p id="connectionDialogueText"></p>
+      </div>
+
+      <div class="connection-next-wrap">
+        <button class="next-button connection-next hidden" id="connectionNextButton">NEXT <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- SCENE A: GEORG NAGEL — RNA INJECTION -->
+    <section class="scene nagel-scene" id="nagelInjectionScene">
+      <div class="nagel-scene-shade"></div>
+      <div class="nagel-portrait">
+        <img src="georg_nagel.jpg" alt="Georg Nagel">
+        <div class="nagel-portrait-name" id="nagelPortraitName" aria-live="polite"></div>
+        <div class="nagel-portrait-role" id="nagelPortraitRole" aria-live="polite"></div>
+      </div>
+
+      <div class="parchment nagel-speech" id="nagelSpeech">
+        <span class="paper-pin"></span>
+        <div class="paper-kicker" id="nagelSpeechKicker" aria-live="polite"></div>
+        <p id="nagelSpeechText" aria-live="polite"></p>
+      </div>
+
+      <div class="nagel-injection-stage" id="nagelInjectionStage">
+        <div class="nagel-oocyte-wrap" id="nagelOocyteWrap">
+          <div class="nagel-oocyte" id="nagelOocyte">
+            <div class="nagel-oocyte-animal"></div>
+            <div class="nagel-oocyte-vegetal"></div>
+            <div class="nagel-oocyte-membrane"></div>
+            <div class="nagel-oocyte-ripple" id="nagelOocyteRipple"></div>
+            <div class="nagel-membrane-proteins" id="nagelMembraneProteins">
+              <span class="nagel-channel-protein"></span>
+              <span class="nagel-channel-protein"></span>
+              <span class="nagel-channel-protein"></span>
+              <span class="nagel-channel-protein"></span>
+              <span class="nagel-channel-protein"></span>
+              <span class="nagel-channel-protein"></span>
+            </div>
+            <div class="nagel-rna-particle" id="nagelRnaParticle"></div>
+          </div>
+          <div class="nagel-object-label" id="nagelOocyteLabel" aria-live="polite"></div>
+        </div>
+
+        <div class="nagel-rna-vial-wrap" id="nagelRnaVialWrap">
+          <svg class="nagel-rna-vial" viewBox="0 0 110 170" role="img" aria-label="RNA vial">
+            <defs>
+              <linearGradient id="nagelGlassGradient" x1="0" x2="1">
+                <stop offset="0" stop-color="#d9f7ff" stop-opacity=".12"/>
+                <stop offset=".45" stop-color="#ffffff" stop-opacity=".42"/>
+                <stop offset="1" stop-color="#8dddf4" stop-opacity=".12"/>
+              </linearGradient>
+              <linearGradient id="nagelRnaGradient" x1="0" x2="1">
+                <stop offset="0" stop-color="#70eaff"/>
+                <stop offset="1" stop-color="#c5fbff"/>
+              </linearGradient>
+            </defs>
+            <rect x="34" y="12" width="42" height="19" rx="4" fill="#b4c5c9" opacity=".8"/>
+            <path d="M39 31 L39 48 Q18 66 18 91 L18 143 Q18 155 31 155 L79 155 Q92 155 92 143 L92 91 Q92 66 71 48 L71 31 Z" fill="url(#nagelGlassGradient)" stroke="#c8f2ff" stroke-width="2"/>
+            <path d="M21 105 Q55 97 89 105 L89 143 Q89 152 78 152 L32 152 Q21 152 21 143 Z" fill="#5edcf2" opacity=".22" id="nagelVialLiquid"/>
+            <path d="M39 83 C25 72 40 62 52 75 S78 89 68 99 S35 106 45 116 S76 124 64 136" fill="none" stroke="url(#nagelRnaGradient)" stroke-width="3.5" stroke-linecap="round" id="nagelVialRna"/>
+            <path d="M28 66 Q23 82 25 95" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+          </svg>
+          <div class="nagel-object-label" id="nagelRnaLabel" aria-live="polite"></div>
+        </div>
+
+        <div class="parchment nagel-lab-note" id="nagelLabNote">
+          <span class="paper-pin"></span>
+          <div class="paper-kicker" id="nagelLabNoteKicker" aria-live="polite"></div>
+          <p id="nagelLabNoteText" aria-live="polite"></p>
+        </div>
+
+        <div class="nagel-needle" id="nagelNeedle" role="button" tabindex="0" aria-label="Drag or click to inject ChR2 RNA into the oocyte">
+          <svg viewBox="0 0 210 70" aria-hidden="true">
+            <defs>
+              <linearGradient id="nagelNeedleGlass" x1="0" x2="1">
+                <stop offset="0" stop-color="#e7fbff" stop-opacity=".2"/>
+                <stop offset=".5" stop-color="#ffffff" stop-opacity=".8"/>
+                <stop offset="1" stop-color="#a8dce9" stop-opacity=".35"/>
+              </linearGradient>
+            </defs>
+            <rect x="65" y="19" width="115" height="28" rx="7" fill="url(#nagelNeedleGlass)" stroke="#d7f6ff" stroke-width="2"/>
+            <rect x="78" y="24" width="90" height="18" rx="4" fill="#65dff4" opacity=".18"/>
+            <path d="M65 33 L15 33 L4 35 L15 37 L65 37 Z" fill="#d7f6ff" stroke="#effcff" stroke-width="1"/>
+            <path d="M180 24 L198 24 L205 33 L198 42 L180 42 Z" fill="#8ca9b2" stroke="#e1faff" stroke-width="2"/>
+            <path d="M90 20 L90 46" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="nagel-incubation" id="nagelIncubation">
+          <div class="nagel-incubation-ring" id="nagelIncubationRing">
+            <span id="nagelDayCounter" aria-live="polite"></span>
+          </div>
+          <div class="nagel-incubation-copy">
+            <div id="nagelIncubationTitle" aria-live="polite"></div>
+            <div id="nagelIncubationSubtitle" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="membrane-zoom-card nagel-membrane-card" id="nagelMembraneCard">
+          <div class="nagel-membrane-heading" id="nagelMembraneHeading" aria-live="polite"></div>
+          <svg viewBox="0 0 420 150" class="nagel-membrane-svg" role="img" aria-label="ChR2 channels in the oocyte membrane">
+            <defs>
+              <linearGradient id="nagelLipidGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#d7e9d8"/>
+                <stop offset=".5" stop-color="#8eaa9b"/>
+                <stop offset="1" stop-color="#d7e9d8"/>
+              </linearGradient>
+              <linearGradient id="nagelProteinGradient" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#ffe2a0"/>
+                <stop offset=".5" stop-color="#f39a3c"/>
+                <stop offset="1" stop-color="#b95d24"/>
+              </linearGradient>
+            </defs>
+            <g class="nagel-lipid-layer">
+              <g id="nagelLipidTop"></g>
+              <g id="nagelLipidBottom"></g>
+            </g>
+            <g class="nagel-inset-proteins">
+              <path d="M91 30 Q75 48 89 66 L87 84 Q75 103 96 118 Q117 103 105 84 L103 66 Q117 48 101 30 Z" fill="url(#nagelProteinGradient)" stroke="#ffe0a2" stroke-width="2"/>
+              <path d="M202 30 Q186 48 200 66 L198 84 Q186 103 207 118 Q228 103 216 84 L214 66 Q228 48 212 30 Z" fill="url(#nagelProteinGradient)" stroke="#ffe0a2" stroke-width="2"/>
+              <path d="M313 30 Q297 48 311 66 L309 84 Q297 103 318 118 Q339 103 327 84 L325 66 Q339 48 323 30 Z" fill="url(#nagelProteinGradient)" stroke="#ffe0a2" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <button class="next-button hidden" id="nagelInjectionNextButton" type="button">
+        <span id="nagelInjectionNextText" aria-live="polite"></span>
+      </button>
+    </section>
+
+    <!-- SCENE B: DESIGN THE EXPERIMENT -->
+    <section class="scene nagel-scene nagel-question-scene" id="nagelQuestionScene">
+      <div class="nagel-scene-shade"></div>
+      <div class="nagel-portrait">
+        <img src="georg_nagel.jpg" alt="Georg Nagel">
+        <div class="nagel-portrait-name" id="nagelQuestionPortraitName" aria-live="polite"></div>
+        <div class="nagel-portrait-role" id="nagelQuestionPortraitRole" aria-live="polite"></div>
+      </div>
+
+      <div class="nagel-question-content">
+        <div class="eyebrow" id="nagelQuestionEyebrow" aria-live="polite"></div>
+        <h1 id="nagelQuestionTitle" aria-live="polite"></h1>
+        <p class="nagel-question-subtitle" id="nagelQuestionSubtitle" aria-live="polite"></p>
+
+        <div class="nagel-question-options" id="nagelQuestionOptions">
+          <button class="hypothesis-option" type="button" data-nagel-answer="A">
+            <span class="option-letter">A</span>
+            <span id="nagelOptionAText" aria-live="polite"></span>
+          </button>
+          <button class="hypothesis-option" type="button" data-nagel-answer="B">
+            <span class="option-letter">B</span>
+            <span id="nagelOptionBText" aria-live="polite"></span>
+          </button>
+          <button class="hypothesis-option" type="button" data-nagel-answer="C">
+            <span class="option-letter">C</span>
+            <span id="nagelOptionCText" aria-live="polite"></span>
+          </button>
+        </div>
+
+        <div class="parchment nagel-question-feedback hidden" id="nagelQuestionFeedback">
+          <span class="paper-pin"></span>
+          <div class="paper-kicker" id="nagelQuestionFeedbackKicker" aria-live="polite"></div>
+          <p id="nagelQuestionFeedbackText" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <button class="next-button hidden" id="nagelQuestionNextButton" type="button">
+        <span id="nagelQuestionNextText" aria-live="polite"></span>
+      </button>
+    </section>
+
+    <!-- SCENE C: GEORG NAGEL — ELECTROPHYSIOLOGY -->
+    <section class="scene nagel-electrophys-scene" id="nagelElectrophysScene">
+
+      <div class="electrophys-portrait">
+        <img src="georg_nagel.jpg" alt="Georg Nagel">
+        <div class="electrophys-portrait-name">Georg Nagel</div>
+        <div class="electrophys-portrait-role">University of Würzburg</div>
+      </div>
+
+      <div class="electrophys-heading">
+        <div class="eyebrow">THE ELECTROPHYSIOLOGY EXPERIMENT</div>
+        <h1>Does blue light open ChR2?</h1>
+        <p>Illuminate the channel and record its electrical response.</p>
+      </div>
+
+      <div class="electrophys-layout">
+
+        <div class="electrophys-setup-card">
+          <div class="electrophys-card-kicker">TWO-ELECTRODE VOLTAGE CLAMP</div>
+
+          <div class="electrophys-drawing">
+            <svg class="electrophys-svg" viewBox="0 0 640 410" role="img" aria-label="Schematic of a Xenopus oocyte expressing ChR2 with two-electrode voltage clamp recording setup">
+              <defs>
+                <radialGradient id="electrophysOocyteGradient" cx="38%" cy="28%" r="75%">
+                  <stop offset="0%" stop-color="#f8dfa2"/>
+                  <stop offset="55%" stop-color="#d5aa70"/>
+                  <stop offset="100%" stop-color="#855b3c"/>
+                </radialGradient>
+                <linearGradient id="electrophysGlassGradient" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#b9e8ef" stop-opacity=".35"/>
+                  <stop offset="50%" stop-color="#f4ffff" stop-opacity=".95"/>
+                  <stop offset="100%" stop-color="#8bbecb" stop-opacity=".55"/>
+                </linearGradient>
+                <linearGradient id="electrophysChannelGradient" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#ffe6a5"/>
+                  <stop offset="50%" stop-color="#e89b45"/>
+                  <stop offset="100%" stop-color="#a95c2d"/>
+                </linearGradient>
+                <linearGradient id="electrophysLightGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#7be8ff" stop-opacity=".05"/>
+                  <stop offset="100%" stop-color="#45cfff" stop-opacity=".75"/>
+                </linearGradient>
+              </defs>
+
+              <g class="electrophys-amplifier">
+                <rect x="15" y="145" width="125" height="112" rx="12" fill="#172b35" stroke="#9bb9b8" stroke-width="2"/>
+                <rect x="28" y="158" width="99" height="38" rx="5" fill="#07151d" stroke="#7ea7a8"/>
+                <text x="77" y="174" text-anchor="middle" fill="#8de5d3" font-size="12" font-weight="800">TEVC</text>
+                <text x="77" y="187" text-anchor="middle" fill="#b9d5d4" font-size="7">VOLTAGE CLAMP</text>
+                <circle cx="43" cy="222" r="8" fill="#b6c8c0"/>
+                <circle cx="77" cy="222" r="8" fill="#b6c8c0"/>
+                <circle cx="111" cy="222" r="8" fill="#b6c8c0"/>
+                <text x="77" y="247" text-anchor="middle" fill="#c4d9d4" font-size="8">AMPLIFIER</text>
+              </g>
+
+              <path d="M140 174 C190 174 205 87 252 45" fill="none" stroke="#80c7d0" stroke-width="3" opacity=".8"/>
+              <path d="M140 225 C220 225 315 89 390 45" fill="none" stroke="#d2bd8e" stroke-width="3" opacity=".85"/>
+
+              <ellipse cx="345" cy="270" rx="176" ry="108" fill="url(#electrophysOocyteGradient)" stroke="#f1d6a4" stroke-width="5"/>
+              <ellipse cx="345" cy="270" rx="166" ry="98" fill="none" stroke="#fff0c8" stroke-width="2" opacity=".45"/>
+              <ellipse cx="300" cy="232" rx="72" ry="32" fill="#fff0c5" opacity=".14"/>
+
+              <path d="M260 34 L310 204" stroke="#d8eff0" stroke-width="12" stroke-linecap="round" fill="none"/>
+              <path d="M260 34 L310 204" stroke="url(#electrophysGlassGradient)" stroke-width="7" stroke-linecap="round" fill="none"/>
+              <path d="M310 204 L316 226" stroke="#ecfbff" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="250" cy="28" r="15" fill="#143a4b" stroke="#a9eaff" stroke-width="2"/>
+              <text x="250" y="33" text-anchor="middle" fill="#d9f7ff" font-size="14" font-weight="800">V</text>
+
+              <path d="M390 34 L365 204" stroke="#d8eff0" stroke-width="12" stroke-linecap="round" fill="none"/>
+              <path d="M390 34 L365 204" stroke="url(#electrophysGlassGradient)" stroke-width="7" stroke-linecap="round" fill="none"/>
+              <path d="M365 204 L363 226" stroke="#ecfbff" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="398" cy="28" r="15" fill="#493a25" stroke="#e9c994" stroke-width="2"/>
+              <text x="398" y="33" text-anchor="middle" fill="#fff0ce" font-size="14" font-weight="800">I</text>
+
+              <g id="electrophysChR2">
+                <path d="M465 181 C452 188 453 201 462 209 L462 227 Q476 242 490 227 L490 209 C499 200 499 188 486 181 Q476 172 465 181 Z" fill="url(#electrophysChannelGradient)" stroke="#fff0bd" stroke-width="2.5"/>
+                <rect x="472" y="190" width="9" height="39" rx="4" fill="#714323" opacity=".9"/>
+                <path d="M476 192 L476 226" stroke="#ffedbc" stroke-width="2" opacity=".8"/>
+                <text x="510" y="192" fill="#fff1d2" font-size="14" font-weight="800">ChR2</text>
+              </g>
+
+              <path class="electrophys-light-beam" d="M480 70 L456 177 L504 177 Z" fill="url(#electrophysLightGradient)"/>
+              <path class="electrophys-light-ray" d="M480 72 L480 173" stroke="#78eaff" stroke-width="3" stroke-dasharray="7 7" fill="none"/>
+
+              <g class="electrophys-ions">
+                <circle class="electrophys-ion ion-one" cx="476" cy="233" r="5" fill="#eaffff"/>
+                <circle class="electrophys-ion ion-two" cx="476" cy="250" r="5" fill="#eaffff"/>
+                <circle class="electrophys-ion ion-three" cx="476" cy="267" r="5" fill="#eaffff"/>
+              </g>
+
+              <text x="345" y="397" text-anchor="middle" fill="#f3e2c3" font-size="13" font-weight="700">Xenopus laevis oocyte</text>
+            </svg>
+
+            <button class="electrophys-light-button" id="nagelBlueLightButton" type="button">
+              <span class="electrophys-light-dot"></span>
+              <span>SHINE BLUE LIGHT</span>
+            </button>
+          </div>
+
+          <div class="electrophys-setup-caption">
+            Two microelectrodes measure and control the oocyte's membrane voltage.
+          </div>
+        </div>
+
+        <div class="electrophys-results">
+          <div class="electrophys-waiting" id="nagelPhotocurrentWaiting">
+            <div class="electrophys-waiting-icon">⌁</div>
+            <div class="eyebrow">PHOTOCURRENT RECORDING</div>
+            <p>Waiting for blue-light stimulation...</p>
+          </div>
+
+          <figure class="electrophys-photocurrent-card hidden" id="nagelPhotocurrentFigure">
+            <div class="electrophys-figure-kicker">ORIGINAL RECORDING · FIGURE 1b</div>
+            <img src="nagel_fig1b.png" alt="Original two-electrode voltage-clamp photocurrent recordings from ChR2-expressing Xenopus oocytes, Nagel et al. 2003, Figure 1b">
+            <figcaption>Light-evoked photocurrents in ChR2-expressing oocytes.</figcaption>
+            <div class="electrophys-source">
+              Nagel et al., PNAS (2003), Fig. 1b.<br>
+              DOI: 10.1073/pnas.1936192100
+            </div>
+          </figure>
+
+          <div class="parchment electrophys-feedback hidden" id="nagelElectrophysFeedback">
+            <span class="paper-pin"></span>
+            <div class="paper-kicker" id="nagelElectrophysFeedbackKicker">GEORG NAGEL</div>
+            <p id="nagelElectrophysFeedbackText"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEXT: GO TO MISSION 02 -->
+      <button class="next-button hidden" id="publicationNextButton" type="button">
+        NEXT <span>→</span>
+      </button>
+
+    </section>
+
+       <!-- MISSION 02: KARL DEISSEROTH -->
+    <section class="scene karl-mission-scene" id="karlMissionScene">
+
+      <div class="karl-mission-content">
+
+        <img
+          src="karl_deisseroth.jpg"
+          alt="Karl Deisseroth"
+          class="karl-mission-portrait"
+        >
+
+        <div class="karl-affiliation">Stanford University<br>Howard Hughes Medical Institute</div>
+
+        <div class="karl-mission-dialogue">
+          “What about neurons? Can I use a switch to turn neurons ON and OFF?”
+        </div>
+
+      </div>
+
+      <!-- NEXT: GO TO THE NEURON / ChR2 ANIMATION -->
+      <button class="next-button karl-mission-next" id="karlMissionNextButton" type="button">
+        NEXT <span>→</span>
+      </button>
+
+    </section>
+
+    <!-- MISSION 02: KARL — CHR2 IN A NEURON -->
+    <section class="scene karl-neuron-scene" id="karlNeuronScene" aria-label="Karl Deisseroth expresses ChR2 in a neuron">
+
+      <div class="karl-neuron-top">
+        <div class="karl-neuron-portrait">
+          <img src="karl_deisseroth.jpg" alt="Karl Deisseroth">
+          <div class="karl-neuron-portrait-name">Karl Deisseroth</div>
+        </div>
+
+        <div class="parchment karl-neuron-paper" id="karlNeuronPaper" role="status" aria-live="polite">
+          <span class="paper-pin"></span>
+          <div class="paper-kicker">KARL DEISSEROTH</div>
+          <p id="karlNeuronPaperText"></p>
+        </div>
+      </div>
+
+      <div class="karl-opto-note" id="karlOptoNote">In 2006, this technique was named <span class="opto-word">optogenetics</span>.</div>
+      <button class="next-button karl-mission-next hidden" id="karlOptoNextButton" type="button">NEXT <span>&rarr;</span></button>
+
+      <div class="karl-neuron-stage">
+        <svg id="knSvg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" role="img"
+             aria-label="A virus delivers the ChR2 gene into a neuron; blue light then triggers an action potential recorded on an oscilloscope">
+
+          <defs>
+            <radialGradient id="knSomaFill" cx="42%" cy="36%" r="72%">
+              <stop offset="0" stop-color="#e6cfff"/>
+              <stop offset=".55" stop-color="#9566e8"/>
+              <stop offset="1" stop-color="#4a2c9d"/>
+            </radialGradient>
+            <radialGradient id="knNucleusFill" cx="38%" cy="34%" r="70%">
+              <stop offset="0" stop-color="#9a86ee"/>
+              <stop offset="1" stop-color="#34267c"/>
+            </radialGradient>
+            <radialGradient id="knVirusFill" cx="36%" cy="30%" r="78%">
+              <stop offset="0" stop-color="#e2fff0"/>
+              <stop offset=".5" stop-color="#4fd5a3"/>
+              <stop offset="1" stop-color="#17795f"/>
+            </radialGradient>
+            <linearGradient id="knProtein" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffe2a0"/>
+              <stop offset=".5" stop-color="#f39a3c"/>
+              <stop offset="1" stop-color="#b95d24"/>
+            </linearGradient>
+            <linearGradient id="knLensBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#103457"/>
+              <stop offset=".5" stop-color="#0c2440"/>
+              <stop offset="1" stop-color="#2b1d55"/>
+            </linearGradient>
+            <linearGradient id="knBeamFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9af3ff" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#3cb9ff" stop-opacity=".18"/>
+            </linearGradient>
+            <linearGradient id="knGlassFill" x1="0" x2="1">
+              <stop offset="0" stop-color="#b9e8ef" stop-opacity=".45"/>
+              <stop offset=".5" stop-color="#f4ffff" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#8bbecb" stop-opacity=".55"/>
+            </linearGradient>
+
+            <clipPath id="knLensClip"><circle cx="650" cy="175" r="75"/></clipPath>
+
+            <filter id="knBlur" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="9"/>
+            </filter>
+            <filter id="knSoftBlur" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3"/>
+            </filter>
+
+            <!-- dendrites + axon (stroke colour is set where they are used) -->
+            <g id="knDendritePaths" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M434 268 C398 242 362 230 324 198" stroke-width="12"/>
+              <path d="M366 229 C354 200 342 178 324 158" stroke-width="7"/>
+              <path d="M324 198 C302 192 282 178 262 172" stroke-width="6"/>
+              <path d="M324 198 C316 180 312 164 300 142" stroke-width="4"/>
+              <path d="M262 172 C250 160 240 150 226 146" stroke-width="3.5"/>
+
+              <path d="M415 312 C372 318 332 308 290 326" stroke-width="12"/>
+              <path d="M340 315 C324 342 302 358 274 368" stroke-width="6.5"/>
+              <path d="M290 326 C266 318 244 302 226 304" stroke-width="5"/>
+              <path d="M290 326 C272 340 256 350 236 352" stroke-width="4.5"/>
+
+              <path d="M442 362 C412 396 394 430 360 462" stroke-width="11"/>
+              <path d="M404 412 C378 410 354 400 334 406" stroke-width="5.5"/>
+              <path d="M360 462 C342 472 324 488 306 494" stroke-width="5"/>
+              <path d="M360 462 C362 480 358 498 348 512" stroke-width="4"/>
+
+              <path d="M500 372 C506 412 494 444 502 486" stroke-width="9"/>
+              <path d="M499 436 C520 440 540 448 558 466" stroke-width="5"/>
+
+              <path d="M544 322 C590 332 626 326 664 350" stroke-width="6"/>
+              <path d="M664 350 C676 356 686 366 694 380" stroke-width="4"/>
+              <path d="M664 350 C680 348 694 350 706 342" stroke-width="4"/>
+            </g>
+
+            <g id="knNeuronShapes">
+              <use href="#knDendritePaths" stroke="#a07cff"/>
+              <path d="M480 244 C520 242 548 268 546 308 C545 348 516 376 478 376 C438 376 412 348 414 308 C416 270 442 246 480 244Z"
+                    fill="#a07cff" stroke="#a07cff" stroke-width="3"/>
+            </g>
+          </defs>
+
+          <!-- ============ WORLD: neuron, virus, ChR2, lamp (slides left later) ============ -->
+          <g id="knWorld">
+
+            <!-- NEURON -->
+            <g id="knNeuron">
+              <use id="knGlow" href="#knNeuronShapes" filter="url(#knBlur)" opacity=".55"/>
+
+              <use href="#knDendritePaths" stroke="#7a52d8"/>
+              <g fill="none" stroke="#cdb6ff" stroke-opacity=".5" stroke-linecap="round" stroke-width="2.6">
+                <path d="M433 262 C397 236 361 224 323 192"/>
+                <path d="M414 306 C371 312 331 302 289 320"/>
+                <path d="M441 356 C411 390 393 424 359 456"/>
+                <path d="M499 366 C505 406 493 438 501 480"/>
+                <path d="M544 316 C590 326 626 320 664 344"/>
+              </g>
+
+              <path id="knSomaOutline" class="kn-soma-outline"
+                    d="M480 244 C520 242 548 268 546 308 C545 348 516 376 478 376 C438 376 412 348 414 308 C416 270 442 246 480 244Z"
+                    fill="url(#knSomaFill)" stroke="#e7d4ff" stroke-width="3"/>
+              <ellipse cx="462" cy="284" rx="30" ry="14" fill="#ffffff" opacity=".13" transform="rotate(-18 462 284)"/>
+              <ellipse cx="480" cy="314" rx="29" ry="27" fill="url(#knNucleusFill)" stroke="#bda5ff" stroke-opacity=".6" stroke-width="1.5"/>
+              <circle cx="489" cy="307" r="8" fill="#e0ccff" opacity=".85"/>
+              <g fill="#d5c0ff" opacity=".5">
+                <circle cx="438" cy="296" r="3"/>
+                <circle cx="452" cy="346" r="2.6"/>
+                <circle cx="518" cy="338" r="3.2"/>
+                <circle cx="516" cy="296" r="2.4"/>
+                <circle cx="470" cy="360" r="2.2"/>
+              </g>
+              <path class="kn-soma-flash"
+                    d="M480 244 C520 242 548 268 546 308 C545 348 516 376 478 376 C438 376 412 348 414 308 C416 270 442 246 480 244Z"
+                    fill="#7ff0ff"/>
+            </g>
+
+            <!-- ripple where the virus enters -->
+            <circle id="knRipple" class="kn-ripple" cx="524" cy="261" r="12" fill="none" stroke="#bff2ff" stroke-width="2.5"/>
+
+            <!-- ChR2 channels in the soma membrane -->
+            <g id="knSomaChannels">
+              <g class="kn-soma-channel" transform="translate(497.1 246.2) rotate(-165)">
+                <path d="M-4 -11 C-7 -6 -6 -2 -3 0 C-6 3 -7 7 -4 11 L4 11 C7 7 6 3 3 0 C6 -2 7 -6 4 -11 Z" fill="url(#knProtein)" stroke="#ffe0a5" stroke-width="1"/>
+              </g>
+              <g class="kn-soma-channel" transform="translate(515 254) rotate(-148)">
+                <path d="M-4 -11 C-7 -6 -6 -2 -3 0 C-6 3 -7 7 -4 11 L4 11 C7 7 6 3 3 0 C6 -2 7 -6 4 -11 Z" fill="url(#knProtein)" stroke="#ffe0a5" stroke-width="1"/>
+              </g>
+              <g class="kn-soma-channel" transform="translate(529 265.8) rotate(-132)">
+                <path d="M-4 -11 C-7 -6 -6 -2 -3 0 C-6 3 -7 7 -4 11 L4 11 C7 7 6 3 3 0 C6 -2 7 -6 4 -11 Z" fill="url(#knProtein)" stroke="#ffe0a5" stroke-width="1"/>
+              </g>
+              <g class="kn-soma-channel" transform="translate(539.3 281.1) rotate(-116)">
+                <path d="M-4 -11 C-7 -6 -6 -2 -3 0 C-6 3 -7 7 -4 11 L4 11 C7 7 6 3 3 0 C6 -2 7 -6 4 -11 Z" fill="url(#knProtein)" stroke="#ffe0a5" stroke-width="1"/>
+              </g>
+              <g class="kn-soma-channel" transform="translate(485.8 375.7) rotate(-5)">
+                <path d="M-4 -11 C-7 -6 -6 -2 -3 0 C-6 3 -7 7 -4 11 L4 11 C7 7 6 3 3 0 C6 -2 7 -6 4 -11 Z" fill="url(#knProtein)" stroke="#ffe0a5" stroke-width="1"/>
+              </g>
+              <g class="kn-soma-channel" transform="translate(422.8 343) rotate(60)">
+                <path d="M-4 -11 C-7 -6 -6 -2 -3 0 C-6 3 -7 7 -4 11 L4 11 C7 7 6 3 3 0 C6 -2 7 -6 4 -11 Z" fill="url(#knProtein)" stroke="#ffe0a5" stroke-width="1"/>
+              </g>
+            </g>
+
+            <!-- magnifier connection -->
+            <g id="knLink" class="kn-fade">
+              <circle cx="524" cy="261" r="15" fill="none" stroke="#a6ecff" stroke-width="2" stroke-dasharray="4 4"/>
+              <path d="M533 251 L576 187 M537 266 L612 239" stroke="#a6ecff" stroke-width="1.6" stroke-dasharray="5 5" fill="none" opacity=".85"/>
+            </g>
+
+            <!-- MAGNIFIED MEMBRANE WITH ChR2 -->
+            <g id="knLens" class="kn-fade">
+              <circle cx="650" cy="175" r="80" fill="#7fe3ff" opacity=".14" filter="url(#knBlur)"/>
+              <circle cx="650" cy="175" r="75" fill="url(#knLensBg)"/>
+
+              <polygon class="kn-beam" points="638,76 662,76 712,150 588,150" fill="url(#knBeamFill)"/>
+
+              <g clip-path="url(#knLensClip)">
+                <g id="knLipidBottom"></g>
+                <g id="knLipidTop"></g>
+
+                <g transform="translate(600 175)">
+                  <path d="M-9 -42 C-18 -28 -16 -16 -10 -6 C-17 8 -15 24 -8 42 L8 42 C15 24 17 8 10 -6 C16 -16 18 -28 9 -42 Z" fill="url(#knProtein)" stroke="#ffe0a5" stroke-width="2.2"/>
+                  <rect class="kn-pore" x="-3.2" y="-36" width="6.4" height="72" rx="3.2"/>
+                  <path d="M0 -34 L0 34" stroke="#fff2cf" stroke-width="1.4" opacity=".55"/>
+                </g>
+                <g transform="translate(650 175)">
+                  <path d="M-9 -42 C-18 -28 -16 -16 -10 -6 C-17 8 -15 24 -8 42 L8 42 C15 24 17 8 10 -6 C16 -16 18 -28 9 -42 Z" fill="url(#knProtein)" stroke="#ffe0a5" stroke-width="2.2"/>
+                  <rect class="kn-pore" x="-3.2" y="-36" width="6.4" height="72" rx="3.2"/>
+                  <path d="M0 -34 L0 34" stroke="#fff2cf" stroke-width="1.4" opacity=".55"/>
+                </g>
+                <g transform="translate(700 175)">
+                  <path d="M-9 -42 C-18 -28 -16 -16 -10 -6 C-17 8 -15 24 -8 42 L8 42 C15 24 17 8 10 -6 C16 -16 18 -28 9 -42 Z" fill="url(#knProtein)" stroke="#ffe0a5" stroke-width="2.2"/>
+                  <rect class="kn-pore" x="-3.2" y="-36" width="6.4" height="72" rx="3.2"/>
+                  <path d="M0 -34 L0 34" stroke="#fff2cf" stroke-width="1.4" opacity=".55"/>
+                </g>
+
+                <!-- positive ions flowing in once the channels open -->
+                <circle class="kn-ion" cx="600" cy="121" r="4.5" fill="#ffe27a" stroke="#fff7cf" stroke-width="1.3" style="animation-delay:0s"/>
+                <circle class="kn-ion" cx="600" cy="121" r="4.5" fill="#ffe27a" stroke="#fff7cf" stroke-width="1.3" style="animation-delay:.58s"/>
+                <circle class="kn-ion" cx="650" cy="121" r="4.5" fill="#ffe27a" stroke="#fff7cf" stroke-width="1.3" style="animation-delay:.2s"/>
+                <circle class="kn-ion" cx="650" cy="121" r="4.5" fill="#ffe27a" stroke="#fff7cf" stroke-width="1.3" style="animation-delay:.78s"/>
+                <circle class="kn-ion" cx="700" cy="121" r="4.5" fill="#ffe27a" stroke="#fff7cf" stroke-width="1.3" style="animation-delay:.4s"/>
+                <circle class="kn-ion" cx="700" cy="121" r="4.5" fill="#ffe27a" stroke="#fff7cf" stroke-width="1.3" style="animation-delay:.98s"/>
+              </g>
+
+              <circle cx="650" cy="175" r="75" fill="none" stroke="#a6ecff" stroke-width="3"/>
+              <text x="650" y="274" text-anchor="middle" font-size="17" font-weight="800" fill="#ffe0b2">ChR2</text>
+              <text x="650" y="291" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.4" fill="#bfe6f5">LIGHT-GATED CHANNELS</text>
+            </g>
+
+            <!-- BLUE LIGHT LAMP + SWITCH (above the channels) -->
+            <g id="knLamp" class="kn-fade">
+              <rect x="616" y="22" width="68" height="36" rx="9" fill="#13283a" stroke="#8fd9f0" stroke-width="2"/>
+              <text x="650" y="45" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.6" fill="#bfefff">LED</text>
+              <path d="M630 58 L670 58 L662 74 L638 74 Z" fill="#274a63" stroke="#8fd9f0" stroke-width="1.6"/>
+              <ellipse class="kn-lamp-glow" cx="650" cy="76" rx="26" ry="10" fill="#7ff0ff" filter="url(#knBlur)"/>
+              <ellipse class="kn-lamp-glass" cx="650" cy="75" rx="12" ry="3.2"/>
+
+              <path d="M684 40 L718 40" stroke="#8fd9f0" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+              <text x="748" y="17" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="1.6" fill="#cfeeff">BLUE LIGHT</text>
+
+              <g id="knSwitch" role="button" tabindex="0" aria-label="Switch on the blue light">
+                <rect class="kn-toggle-hint" x="711" y="22" width="74" height="38" rx="19" fill="none" stroke="#8cf0ff" stroke-width="2"/>
+                <rect class="kn-toggle-track" x="718" y="28" width="60" height="26" rx="13" stroke="#8fd9f0" stroke-width="2"/>
+                <circle class="kn-toggle-knob" cx="731" cy="41" r="9" fill="#e4f9ff"/>
+                <rect x="706" y="16" width="84" height="50" fill="transparent"/>
+              </g>
+
+              <text id="knToggleState" x="748" y="78" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="1.6" fill="#bfefff">OFF</text>
+              <text class="kn-switch-hint-text" x="748" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Click to switch on</text>
+            </g>
+
+            <!-- VIRUS -->
+            <g id="knVirus">
+              <g class="kn-virus-body">
+                <circle r="34" fill="#7dffd0" opacity=".18" filter="url(#knSoftBlur)"/>
+                <g stroke="#bff7e0" stroke-width="2" stroke-linecap="round">
+                  <path d="M0 -20 L0 -28 M17.3 -10 L24.2 -14 M17.3 10 L24.2 14 M0 20 L0 28 M-17.3 10 L-24.2 14 M-17.3 -10 L-24.2 -14"/>
+                </g>
+                <g fill="#e9fff4">
+                  <circle cx="0" cy="-29" r="2.8"/><circle cx="25" cy="-14.5" r="2.8"/><circle cx="25" cy="14.5" r="2.8"/>
+                  <circle cx="0" cy="29" r="2.8"/><circle cx="-25" cy="14.5" r="2.8"/><circle cx="-25" cy="-14.5" r="2.8"/>
+                </g>
+                <polygon points="0,-20 17.3,-10 17.3,10 0,20 -17.3,10 -17.3,-10" fill="url(#knVirusFill)" stroke="#d6ffee" stroke-width="2.2"/>
+                <path d="M0 -20 L0 0 M17.3 -10 L0 0 M17.3 10 L0 0 M0 20 L0 0 M-17.3 10 L0 0 M-17.3 -10 L0 0" stroke="#e8fff5" stroke-width="1.1" opacity=".5" fill="none"/>
+                <polygon points="0,-10 8.7,-5 8.7,5 0,10 -8.7,5 -8.7,-5" fill="none" stroke="#e8fff5" stroke-width="1.1" opacity=".5"/>
+                <path d="M-6 2 C-3 -7 3 7 6 -2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".85"/>
+              </g>
+              <text id="knVirusCaption" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#d9fff0">Virus carrying the ChR2 gene</text>
+            </g>
+
+          </g>
+
+          <!-- ============ RECORDING SETUP + OSCILLOSCOPE (final positions) ============ -->
+          <g id="knSetup">
+
+            <g id="knRig" class="kn-fade">
+              <!-- cable to the oscilloscope -->
+              <path d="M572 478 C612 478 646 462 666 400" fill="none" stroke="#d2bd8e" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+
+              <!-- patch pipette touching the soma -->
+              <path d="M342 360 L372 391" fill="none" stroke="#dff6fa" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+              <path d="M372 391 L452 474" fill="none" stroke="#bfe6ee" stroke-width="10" stroke-linecap="round" opacity=".5"/>
+              <path d="M370 387 L450 470" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+              <path d="M372 391 L452 474" fill="none" stroke="#e8c27a" stroke-width="2"/>
+              <circle cx="342" cy="360" r="6" fill="none" stroke="#8cf0ff" stroke-width="2" opacity=".8"/>
+              <text x="414" y="412" font-size="13" font-weight="700" fill="#cfe9ee">Recording electrode</text>
+
+              <!-- amplifier -->
+              <rect x="452" y="440" width="120" height="74" rx="10" fill="#172b35" stroke="#9bb9b8" stroke-width="2"/>
+              <rect x="464" y="451" width="96" height="28" rx="5" fill="#07151d" stroke="#7ea7a8"/>
+              <text x="512" y="469" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="1.2" fill="#8de5d3">AMPLIFIER</text>
+              <circle cx="480" cy="498" r="7" fill="#b6c8c0"/>
+              <circle cx="512" cy="498" r="7" fill="#b6c8c0"/>
+              <circle cx="544" cy="498" r="7" fill="#b6c8c0"/>
+            </g>
+
+            <g id="knScope" class="kn-fade">
+              <rect x="625" y="135" width="310" height="262" rx="16" fill="#04121c" stroke="#5f8f9c" stroke-width="2.5"/>
+              <rect x="633" y="143" width="294" height="246" rx="10" fill="none" stroke="#2c5360" stroke-width="1"/>
+              <text x="645" y="161" font-size="11" font-weight="800" letter-spacing="2" fill="#8de5d3">MEMBRANE POTENTIAL</text>
+
+              <g id="knGrid" stroke="#1d4a58" stroke-width="1" fill="none"></g>
+
+              <line x1="662" y1="322.5" x2="922" y2="322.5" stroke="#f2c177" stroke-width="1.4" stroke-dasharray="6 5" opacity=".75"/>
+              <line x1="662" y1="342.9" x2="922" y2="342.9" stroke="#8de5d3" stroke-width="1.2" stroke-dasharray="2 5" opacity=".6"/>
+
+              <g font-size="11" fill="#9fc6cc" text-anchor="end">
+                <text x="656" y="177" font-size="10">mV</text>
+                <text x="656" y="197.5">+40</text>
+                <text x="656" y="252">0</text>
+                <text x="656" y="347">−70</text>
+              </g>
+              <text x="919" y="317" text-anchor="end" font-size="10" fill="#f2c177">threshold</text>
+
+              <text x="662" y="388" font-size="11" fill="#8fb5bd">time →</text>
+              <path d="M830 383 L911.25 383 M830 379 L830 387 M911.25 379 L911.25 387" stroke="#9fc6cc" stroke-width="1.4" fill="none"/>
+              <text x="870.6" y="376" text-anchor="middle" font-size="10" fill="#9fc6cc">5 ms</text>
+
+              <polyline id="knTraceGlow" points="" fill="none" stroke="#5fe6ff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".45" filter="url(#knSoftBlur)"/>
+              <polyline id="knTrace" points="" fill="none" stroke="#9ff6ff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle id="knPen" r="4.6" cx="662" cy="342.9" fill="#e6fdff" stroke="#5fe6ff" stroke-width="2"/>
+            </g>
+
+            <g id="knPeak" class="kn-fade">
+              <path d="M744 199 L730 195" stroke="#cffaff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <text x="750" y="204" font-size="14" font-weight="800" fill="#cffaff">Action potential</text>
+            </g>
+
+          </g>
+
+        </svg>
+      </div>
+
+    </section>
+
+    
+    <!-- MISSION 02: IN VIVO -->
+    <section class="scene karl-invivo-scene" id="invivoScene" aria-label="In vivo optogenetics in a living mouse">
+
+      <div class="invivo-portrait">
+        <img src="karl_deisseroth.jpg" alt="Karl Deisseroth">
+        <div class="invivo-portrait-name">Karl Deisseroth</div>
+      </div>
+
+      <div class="invivo-title">in vivo</div>
+
+      <div class="parchment invivo-paper" id="invivoPaper">
+        <span class="paper-pin"></span>
+        <div class="paper-kicker">KARL DEISSEROTH</div>
+        <p id="invivoPaperText"></p>
+      </div>
+
+      <div class="invivo-stage" id="invivoStage">
+        <img class="invivo-skull-image" src="invivo_mouse_skull.png" alt="Top-view schematic of a mouse head with clearly marked bregma and lambda landmarks">
+        <svg id="invivoSvg" class="invivo-svg" viewBox="0 0 1279 1279" preserveAspectRatio="none" role="img"
+             aria-label="Animated AAV-ChR2 injection into the motor cortex, followed by optical fiber placement and blue-light stimulation">
+          <defs>
+            <radialGradient id="ivMotorGlow">
+              <stop offset="0" stop-color="#ffd76b" stop-opacity=".9"/>
+              <stop offset=".55" stop-color="#ff9b43" stop-opacity=".48"/>
+              <stop offset="1" stop-color="#ff8b36" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="ivBlueGlow">
+              <stop offset="0" stop-color="#8cf5ff" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#36bfff" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ivSyringeGlass" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#b8d4df"/>
+              <stop offset=".48" stop-color="#f5fdff"/>
+              <stop offset="1" stop-color="#8ba9b9"/>
+            </linearGradient>
+            <linearGradient id="ivFiberGlass" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8bb4c7"/>
+              <stop offset=".5" stop-color="#f3ffff"/>
+              <stop offset="1" stop-color="#6f9aaa"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Fine animated whisker overlay: moves visibly when blue light is activated -->
+          <g id="ivWhiskersLeft" class="iv-whiskers iv-whiskers-left" fill="none" stroke="#f5fbff" stroke-width="5" stroke-linecap="round" opacity=".96">
+            <path d="M430 360 Q330 320 205 270"/><path d="M425 385 Q315 370 175 365"/><path d="M430 410 Q315 430 205 485"/>
+            <path d="M455 335 Q375 260 285 190"/><path d="M455 430 Q360 470 285 555"/>
+          </g>
+          <g id="ivWhiskersRight" class="iv-whiskers iv-whiskers-right" fill="none" stroke="#f5fbff" stroke-width="5" stroke-linecap="round" opacity=".96">
+            <path d="M849 360 Q949 320 1074 270"/><path d="M854 385 Q964 370 1104 365"/><path d="M849 410 Q964 430 1074 485"/>
+            <path d="M824 335 Q904 260 994 190"/><path d="M824 430 Q919 470 994 555"/>
+          </g>
+
+          <!-- Motor-cortex target: anterior and lateral to Bregma -->
+          <circle id="ivMotorTarget" cx="700" cy="590" r="62" fill="url(#ivMotorGlow)" opacity=".72"/>
+          <circle cx="700" cy="590" r="18" fill="none" stroke="#ffc56b" stroke-width="4" stroke-dasharray="7 6" opacity=".95"/>
+          <circle cx="700" cy="590" r="6" fill="#ffe6a8" stroke="#fff" stroke-width="2"/>
+
+          <circle id="ivGlow" class="iv-glow" cx="700" cy="590" r="112" fill="url(#ivBlueGlow)"/>
+          <circle id="ivCloud" class="iv-cloud" cx="700" cy="590" r="34" fill="#7dffd0"/>
+          <g id="ivDrops">
+            <circle class="iv-drop" cx="750" cy="397" r="7" fill="#7dffd0"/>
+            <circle class="iv-drop" cx="769" cy="404" r="7" fill="#7dffd0"/>
+            <circle class="iv-drop" cx="760" cy="421" r="7" fill="#7dffd0"/>
+          </g>
+
+          <!-- Optical fiber is lowered to the same motor-cortex target -->
+          <g transform="translate(700 590) scale(1.28)"><g id="ivFiber" class="iv-fiber">
+            <rect x="-17" y="-260" width="34" height="54" rx="7" fill="#263e4c" stroke="#a8eaff" stroke-width="4"/>
+            <rect x="-8" y="-212" width="16" height="212" rx="6" fill="url(#ivFiberGlass)" stroke="#d9fbff" stroke-width="2"/>
+            <path d="M-7 -2 L0 12 L7 -2" fill="#bff7ff" stroke="#f4ffff" stroke-width="2"/>
+            <circle cx="0" cy="12" r="8" fill="#8cf0ff" stroke="#fff" stroke-width="2"/>
+          </g></g>
+
+          <!-- AAV-ChR2 injection needle -->
+          <g transform="translate(700 590) scale(1.28)"><g id="ivSyringe" class="iv-syringe">
+            <rect x="-42" y="-278" width="84" height="14" rx="5" fill="#6e8ea0" stroke="#d7edf5" stroke-width="2"/>
+            <rect x="-8" y="-266" width="16" height="34" fill="#9fb6c2" stroke="#e9f7fc" stroke-width="2"/>
+            <rect x="-28" y="-234" width="56" height="154" rx="10" fill="url(#ivSyringeGlass)" stroke="#6e8ea0" stroke-width="4"/>
+            <rect x="-20" y="-174" width="40" height="84" rx="5" fill="#63d6b4" opacity=".82"/>
+            <path d="M-28 -210 H28 M-28 -190 H28 M-28 -170 H28" stroke="#6f8c9a" stroke-width="3" opacity=".65"/>
+            <rect x="-8" y="-80" width="16" height="42" fill="#cbd9df" stroke="#718b98" stroke-width="2"/>
+            <path d="M0 -38 L0 0" stroke="#f5fdff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M-5 -3 L0 12 L5 -3" fill="#f5fdff"/>
+          </g></g>
+          <path id="ivLightBeam" d="M700 596 L640 300 L760 300 Z" fill="#70eaff" opacity="0"/>
+        </svg>
+
+        <div class="invivo-caption" id="invivoCaption"></div>
+
+        <button class="invivo-light-button" id="invivoLightButton" type="button" disabled>
+          <span class="invivo-light-dot"></span>
+          <span id="invivoLightText">BLUE LIGHT</span>
+        </button>
+      </div>
+
+      <div class="invivo-ap" id="invivoAP">
+        <div class="invivo-ap-kicker">ACTION POTENTIAL</div>
+        <svg viewBox="0 0 300 140" class="invivo-ap-svg" role="img" aria-label="Action potential: the membrane voltage spikes above zero, then falls below rest">
+          <line x1="30" y1="12" x2="30" y2="118" stroke="#9fc6cc" stroke-width="1"/>
+          <line x1="30" y1="118" x2="290" y2="118" stroke="#9fc6cc" stroke-width="1"/>
+          <text x="6" y="16" font-size="11" fill="#9fc6cc">+40</text>
+          <text x="2" y="99" font-size="11" fill="#9fc6cc">-70</text>
+          <text x="258" y="134" font-size="11" fill="#9fc6cc">time</text>
+          <path class="iv-ap-trace" pathLength="1" d="M30 96 L100 96 L112 90 L124 14 L136 14 L150 116 L166 116 L178 96 L290 96" fill="none" stroke="#9ff6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <div class="invivo-ap-caption">A brief electrical spike of the neuron</div>
+      </div>
+
+      <button class="invivo-next-button" id="invivoNextButton" type="button">NEXT <span>→</span></button>
+
+    </section>
+
+    <!-- FINAL CELEBRATION -->
+    <section class="scene finale-scene" id="finaleScene" aria-label="Optogenetics mission completed">
+      <div class="finale-paper parchment" id="finalePaper">
+        <span class="paper-pin"></span>
+        <div class="paper-kicker">MISSION COMPLETE</div>
+        <p id="finaleMessage"></p>
+      </div>
+
+      <div class="finale-image-wrap" id="finaleImageWrap">
+        <img src="scientists_group.png" alt="Peter Hegemann, Georg Nagel, and Karl Deisseroth" class="finale-scientists">
+      </div>
+
+      <div class="finale-end" id="finaleEnd">The End.</div>
+    </section>
+
+    <div class="screen-vignette"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

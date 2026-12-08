@@ -1,0 +1,5487 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+
+:root{
+  --navy:#061326;
+  --blue:#55cfff;
+  --cyan:#a3f0ff;
+  --paper:#f0dfb9;
+  --ink:#342817;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  background:#030b18;
+  color:#eef7ff;
+  font-family:"DM Sans",Arial,sans-serif;
+}
+
+body{min-height:100vh;overflow:hidden}
+button{font:inherit}
+
+.game{
+  position:relative;
+  isolation:isolate;
+  min-height:100vh;
+  overflow:hidden;
+  background:
+    linear-gradient(115deg,rgba(3,12,28,.88),rgba(4,18,43,.58) 48%,rgba(2,9,23,.78)),
+    url("mysterious_lab.png") center/cover no-repeat;
+}
+
+.game:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(ellipse at 50% 42%,transparent 15%,rgba(1,7,18,.45) 100%);
+}
+
+.ambient-glow{
+  position:absolute;
+  width:35vw;
+  height:35vw;
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:.16;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.glow-one{background:#087dff;top:-20vw;left:-12vw}
+.glow-two{background:#14c7e8;right:-18vw;bottom:-25vw}
+
+.topbar{
+  height:72px;
+  padding:0 5vw;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #8dcfff22;
+  background:#04112770;
+  backdrop-filter:blur(12px);
+  position:relative;
+  z-index:3;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.brand-mark{
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  border:1px solid #65dfff;
+  border-radius:10px;
+  color:#75e6ff;
+  font-size:19px;
+  box-shadow:0 0 18px #32bfff44;
+}
+
+.mission-label{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#b9d5ee;
+  font-weight:700;
+}
+
+.mission-label i{
+  display:inline-block;
+  width:5px;
+  height:5px;
+  background:#62e8bd;
+  border-radius:50%;
+  margin:0 9px 1px;
+  box-shadow:0 0 8px #62e8bd;
+}
+
+.scene{
+  position:absolute;
+  inset:72px 0 0;
+  display:none;
+  z-index:1;
+}
+
+.scene.active{
+  display:block;
+  animation:sceneIn .75s ease both;
+}
+
+@keyframes sceneIn{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* INTRO */
+
+.intro{
+  min-height:calc(100vh - 72px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.intro.active{display:flex}
+
+.intro-copy{
+  position:absolute;
+  left:8%;
+  top:18%;
+  max-width:370px;
+  z-index:2;
+}
+
+.eyebrow{
+  font-size:10px;
+  letter-spacing:2.6px;
+  color:#8edfff;
+  font-weight:800;
+}
+
+.intro-copy h1,
+.experiment-heading h1{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(34px,4.4vw,58px);
+  line-height:1.08;
+  margin:18px 0 13px;
+  font-weight:700;
+  text-shadow:0 5px 25px #0009;
+}
+
+.intro-copy h1 em{
+  color:#8be5ff;
+  font-weight:600;
+}
+
+.intro-subtitle{
+  font-size:14px;
+  color:#c0d5e8;
+  letter-spacing:.3px;
+}
+
+.scientist-stage{
+  position:absolute;
+  left:50%;
+  top:48%;
+  transform:translate(-50%,-48%);
+  width:min(34vw,370px);
+  min-width:260px;
+  text-align:center;
+  z-index:1;
+}
+
+.portrait-halo{
+  position:absolute;
+  inset:10% 3% 23%;
+  border-radius:50%;
+  background:radial-gradient(ellipse,#2d9bdc55 0%,#216bb322 48%,transparent 72%);
+  filter:blur(20px);
+}
+
+.peter-portrait{
+  position:relative;
+  display:block;
+  width:100%;
+  max-height:43vh;
+  object-fit:contain;
+  filter:drop-shadow(0 15px 25px #0009);
+  animation:float 5s ease-in-out infinite;
+}
+
+@keyframes float{
+  50%{transform:translateY(-7px)}
+}
+
+.scientist-name{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(23px,2.7vw,34px);
+  font-weight:700;
+  text-shadow:0 3px 14px #000;
+}
+
+.institute{
+  margin-top:7px;
+  font-size:11px;
+  line-height:1.55;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+  color:#a9c9e3;
+}
+
+.start-button{
+  position:absolute;
+  bottom:12%;
+  left:50%;
+  transform:translateX(-50%);
+  padding:16px 45px;
+  border:1px solid #a9efff;
+  border-radius:999px;
+  color:#031329;
+  background:linear-gradient(110deg,#b8f5ff,#48bfff);
+  font-weight:800;
+  letter-spacing:3px;
+  cursor:pointer;
+  box-shadow:0 0 28px #32bfff66,0 8px 25px #0008;
+  transition:.25s;
+}
+
+.start-button:hover{
+  transform:translateX(-50%) translateY(-3px);
+  box-shadow:0 0 42px #32bfff99;
+}
+
+.start-button span{
+  font-size:18px;
+  margin-left:14px;
+}
+
+.bottom-hint{
+  position:absolute;
+  bottom:4%;
+  left:0;
+  right:0;
+  text-align:center;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#8aaac6;
+}
+
+/* STORY */
+
+.story-scene{min-height:calc(100vh - 72px)}
+
+.story-scientist{
+  position:absolute;
+  left:50%;
+  bottom:7%;
+  transform:translateX(-50%);
+  width:min(29vw,300px);
+  min-width:220px;
+  text-align:center;
+}
+
+.story-scientist img{
+  width:100%;
+  max-height:46vh;
+  object-fit:contain;
+  filter:drop-shadow(0 12px 22px #000b);
+}
+
+.mini-name{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:23px;
+  font-weight:700;
+  text-shadow:0 2px 12px #000;
+}
+
+.parchment{
+  position:relative;
+  color:var(--ink);
+  background:linear-gradient(135deg,#f8eacb,#e6d1a5 55%,#d8bd8c);
+  border:1px solid #fff0c4;
+  border-radius:4px 8px 5px 7px;
+  box-shadow:0 14px 38px #0009,inset 0 0 25px #9c744022;
+  clip-path:polygon(1% 2%,98% 0,100% 96%,3% 100%,0 10%);
+}
+
+.parchment:after{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px solid #97784b55;
+  pointer-events:none;
+}
+
+.paper-pin{
+  position:absolute;
+  top:8px;
+  left:50%;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#9b2d28;
+  box-shadow:0 2px 4px #4c1a16;
+  z-index:1;
+}
+
+.speech-paper{
+  position:absolute;
+  top:8%;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(570px,76vw);
+  padding:32px 42px 72px;
+  text-align:center;
+  animation:paperDrop .7s cubic-bezier(.2,.9,.25,1.15) both;
+}
+
+@keyframes paperDrop{
+  from{opacity:0;transform:translate(-50%,-25px) rotate(-2deg)}
+  to{opacity:1;transform:translate(-50%,0) rotate(0)}
+}
+
+.paper-kicker{
+  font-size:9px;
+  letter-spacing:2px;
+  font-weight:800;
+  color:#8a6a3b;
+  margin:0 0 12px;
+}
+
+.speech-paper p{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(17px,2vw,22px);
+  line-height:1.45;
+  margin:0 0 10px;
+}
+
+.speech-paper h2{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(20px,2.6vw,29px);
+  line-height:1.2;
+  margin:8px 0 5px;
+  color:#163b55;
+}
+
+.paper-signature{
+  font-family:"Playfair Display",Georgia,serif;
+  font-style:italic;
+  text-align:right;
+  font-size:14px;
+  margin-top:10px;
+  color:#70502c;
+}
+
+.auto-note{
+  position:absolute;
+  bottom:4%;
+  left:0;
+  right:0;
+  text-align:center;
+  color:#9bbbd5;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.countdown-dot{
+  display:inline-block;
+  width:6px;
+  height:6px;
+  background:#69e7c0;
+  border-radius:50%;
+  margin-right:8px;
+  box-shadow:0 0 9px #69e7c0;
+}
+
+.next-button{
+  position:relative;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  margin-top:15px;
+  padding:10px 25px;
+  border:1px solid #6d9bb1;
+  border-radius:999px;
+  background:linear-gradient(110deg,#153e59,#246f91);
+  color:#f1fbff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  cursor:pointer;
+  box-shadow:0 5px 13px #6c4e2633;
+  transition:.2s;
+}
+
+.next-button:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(110deg,#1c5274,#328cb1);
+}
+
+.next-button span{font-size:16px}
+.next-button.hidden{display:none}
+
+/* EXPERIMENT */
+
+.experiment-scene{
+  padding:3.5vh 5vw 4vh;
+  min-height:calc(100vh - 72px);
+}
+
+.experiment-heading{text-align:center}
+
+.experiment-heading h1{
+  font-size:clamp(28px,3.2vw,43px);
+  margin:9px 0 5px;
+}
+
+.experiment-heading p{
+  font-size:12px;
+  color:#bdd0e3;
+  margin:0;
+}
+
+.experiment-layout{
+  position:relative;
+  max-width:1120px;
+  margin:3vh auto 0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 275px;
+  gap:4vw;
+  align-items:center;
+}
+
+.dish-column{text-align:center;min-width:0}
+
+.dish-wrap{
+  position:relative;
+  width:min(100%,690px);
+  height:clamp(250px,39vh,370px);
+  margin:0 auto;
+  display:grid;
+  place-items:center;
+}
+
+.dish-rim{
+  position:absolute;
+  width:94%;
+  height:88%;
+  border-radius:50%;
+  background:linear-gradient(145deg,#d5f5ff44,#8fc4e933 40%,#dffaff33);
+  border:2px solid #c7eaff88;
+  box-shadow:0 0 0 7px #b5e8ff12,0 15px 40px #0008,inset 0 0 35px #8be3ff22;
+}
+
+.petri-dish{
+  position:relative;
+  width:91%;
+  height:82%;
+  overflow:hidden;
+  border-radius:50%;
+  background:radial-gradient(ellipse at 42% 38%,#4b9b5b 0%,#1b563e 42%,#092a2b 100%);
+  border:1px solid #c5efff99;
+  box-shadow:inset 0 0 35px #001c19aa,0 0 25px #4cb8dd33;
+}
+
+.dish-gloss{
+  position:absolute;
+  inset:2% 4% auto;
+  height:34%;
+  border-radius:50%;
+  background:linear-gradient(180deg,#e7fbff25,transparent);
+  z-index:2;
+  pointer-events:none;
+}
+
+.algae-field{
+  position:absolute;
+  inset:7% 7%;
+  z-index:3;
+}
+
+.alga{
+  position:absolute;
+  width:17px;
+  height:11px;
+  border-radius:60% 45% 55% 45%;
+  background:radial-gradient(circle at 35% 35%,#c4ff8b,#63d84c 45%,#16863d 100%);
+  border:1px solid #b6ff9a;
+  box-shadow:0 0 9px #8eff6a88;
+  transition:transform 2.8s cubic-bezier(.18,.75,.2,1),opacity .8s;
+}
+
+.alga:before{
+  content:"";
+  position:absolute;
+  width:9px;
+  height:1px;
+  left:-7px;
+  top:3px;
+  background:#c6ffbd;
+  transform:rotate(-28deg);
+  transform-origin:right;
+  opacity:.75;
+}
+
+.alga:after{
+  content:"";
+  position:absolute;
+  width:3px;
+  height:3px;
+  left:4px;
+  top:3px;
+  border-radius:50%;
+  background:#efffb7;
+  box-shadow:0 0 4px #efffb7;
+}
+
+.alga.moving{
+  transform:translateX(var(--move-x)) translateY(var(--move-y)) rotate(12deg);
+}
+
+.dish-shimmer{
+  position:absolute;
+  inset:-20%;
+  z-index:4;
+  pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,#c8f9ff14 50%,transparent 60%);
+  transform:translateX(-100%);
+  animation:shimmer 7s ease-in-out infinite;
+}
+
+@keyframes shimmer{
+  45%,100%{transform:translateX(100%)}
+}
+
+.dish-caption{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:25px;
+  font-weight:700;
+  margin-top:4px;
+  text-shadow:0 3px 12px #000;
+}
+
+.dish-subcaption{
+  font-size:9px;
+  letter-spacing:2.5px;
+  color:#a8c5db;
+  margin-top:4px;
+}
+
+.light-controls{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.control-title{
+  font-size:10px;
+  letter-spacing:2.2px;
+  color:#9fc5e2;
+  font-weight:800;
+  margin-bottom:3px;
+}
+
+.light-choice{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  text-align:left;
+  width:100%;
+  padding:17px 15px;
+  border:1px solid #a4c9e944;
+  border-radius:14px;
+  color:#eef8ff;
+  background:linear-gradient(120deg,#0b2342dd,#08182ddd);
+  cursor:pointer;
+  transition:.25s;
+  box-shadow:0 8px 20px #0004;
+}
+
+.light-choice:hover{
+  transform:translateX(4px);
+  border-color:#a6eaffaa;
+  background:#12345add;
+}
+
+.light-choice:disabled{
+  opacity:.55;
+  cursor:default;
+  transform:none;
+}
+
+.light-choice strong{
+  display:block;
+  font-size:12px;
+  letter-spacing:1.4px;
+}
+
+.light-choice small{
+  display:block;
+  color:#a8c4dc;
+  font-size:10px;
+  margin-top:5px;
+}
+
+.choice-arrow{
+  margin-left:auto;
+  font-size:18px;
+  color:#9dcce8;
+}
+
+.light-icon{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  flex:0 0 35px;
+}
+
+.light-icon i{
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:currentColor;
+  box-shadow:0 0 15px currentColor;
+}
+
+.red-icon{
+  color:#ff777d;
+  background:#ff777d20;
+  border:1px solid #ff777d66;
+}
+
+.blue-icon{
+  color:#65dfff;
+  background:#65dfff20;
+  border:1px solid #65dfff66;
+}
+
+.control-footnote{
+  font-size:10px;
+  color:#8faac3;
+  line-height:1.5;
+  margin-top:3px;
+}
+
+.scientist-mini{
+  position:absolute;
+  left:3.5%;
+  bottom:3%;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  z-index:4;
+}
+
+.scientist-mini img{
+  width:54px;
+  height:54px;
+  object-fit:contain;
+  filter:drop-shadow(0 3px 8px #000);
+}
+
+.scientist-mini span{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:14px;
+  color:#e4f2ff;
+}
+
+.result-paper{
+  position:absolute;
+  right:3.5%;
+  top:auto;
+  bottom:3.5%;
+  width:min(390px,36vw);
+  padding:27px 30px 22px;
+  z-index:6;
+  animation:paperDropRight .65s cubic-bezier(.2,.9,.25,1.15) both;
+}
+
+@keyframes paperDropRight{
+  from{opacity:0;transform:translateY(-18px) rotate(1deg)}
+  to{opacity:1;transform:translateY(0) rotate(0)}
+}
+
+.result-paper p{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(16px,1.8vw,21px);
+  line-height:1.45;
+  margin:0;
+  text-align:center;
+}
+
+.result-paper.hidden{display:none !important}
+
+.result-paper.success{
+  width:min(470px,48vw);
+  right:3%;
+  top:auto;
+  bottom:3.5%;
+}
+
+.red-illumination .petri-dish{
+  box-shadow:inset 0 0 45px #ff2d4a66,0 0 38px #ff405e66;
+  border-color:#ff8a9d;
+  background:radial-gradient(ellipse at 42% 38%,#6d7754 0%,#35503f 42%,#182b30 100%);
+}
+
+.red-illumination .dish-rim{
+  border-color:#ff849b99;
+  box-shadow:0 0 0 7px #ff4c5d12,0 0 35px #ff345755;
+}
+
+.red-illumination .dish-gloss{
+  background:linear-gradient(180deg,#ffb6bd33,transparent);
+}
+
+.blue-illumination .petri-dish{
+  box-shadow:inset 0 0 48px #1bbdff55,0 0 42px #1bbdff77;
+  border-color:#8deaff;
+  background:radial-gradient(ellipse at 42% 38%,#4b9b5b 0%,#1b563e 42%,#092a2b 100%);
+}
+
+.blue-illumination .dish-rim{
+  border-color:#8deaffaa;
+  box-shadow:0 0 0 7px #46cfff1c,0 0 38px #26cfff66;
+}
+
+.blue-illumination .dish-gloss{
+  background:linear-gradient(180deg,#c5f8ff3b,transparent);
+}
+
+.light-beam{
+  position:absolute;
+  z-index:4;
+  pointer-events:none;
+  display:none;
+  right:245px;
+  top:48%;
+  width:min(53vw,700px);
+  height:clamp(110px,18vh,190px);
+  transform:translateY(-50%);
+  clip-path:polygon(100% 42%,100% 58%,0 100%,0 0);
+  filter:blur(1px);
+  animation:beamPulse 1.1s ease-in-out infinite alternate;
+}
+
+.light-beam.red{
+  display:block;
+  background:linear-gradient(270deg,#ff526b99 0%,#ff526b55 48%,#ff526b00 100%);
+}
+
+.light-beam.blue{
+  display:block;
+  background:linear-gradient(270deg,#56dfffdd 0%,#38cfff88 48%,#38cfff00 100%);
+}
+
+@keyframes beamPulse{
+  from{opacity:.65}
+  to{opacity:1}
+}
+
+.red-illumination .light-beam.red,
+.blue-illumination .light-beam.blue{display:block}
+
+.screen-vignette{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:5;
+  box-shadow:inset 0 0 140px #0007;
+}
+
+/* HYPOTHESIS */
+
+.hypothesis-scene{
+  min-height:calc(100vh - 72px);
+  padding:5vh 5vw;
+  background:linear-gradient(115deg,rgba(3,12,28,.76),rgba(4,18,43,.52) 48%,rgba(2,9,23,.72));
+}
+
+.hypothesis-header{
+  text-align:center;
+  max-width:850px;
+  margin:2vh auto 4vh;
+}
+
+.hypothesis-header h1{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(34px,4vw,51px);
+  margin:12px 0;
+  text-shadow:0 5px 25px #0009;
+}
+
+.hypothesis-header p{
+  font-size:clamp(15px,1.8vw,20px);
+  font-weight:800;
+  letter-spacing:.8px;
+  color:#d9ecfb;
+  margin:0;
+}
+
+.hypothesis-options{
+  max-width:920px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.hypothesis-option{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  width:100%;
+  min-height:78px;
+  padding:16px 22px;
+  text-align:left;
+  border:1px solid #9bc9e655;
+  border-radius:14px;
+  color:#f1f8ff;
+  background:linear-gradient(110deg,#071a33ed,#102b49e8);
+  box-shadow:0 9px 24px #0005;
+  cursor:pointer;
+  transition:.22s;
+  font-size:clamp(14px,1.5vw,17px);
+  line-height:1.4;
+}
+
+.hypothesis-option:hover{
+  transform:translateX(5px);
+  border-color:#75dfff;
+  background:linear-gradient(110deg,#0d2b4b,#16466a);
+}
+
+.option-letter{
+  display:grid;
+  place-items:center;
+  flex:0 0 38px;
+  height:38px;
+  border-radius:50%;
+  border:1px solid #7edfff88;
+  background:#58cfff1b;
+  color:#9beaff;
+  font-weight:800;
+}
+
+.hypothesis-feedback{
+  position:absolute;
+  right:4%;
+  bottom:4%;
+  width:min(490px,48vw);
+  padding:28px 32px 22px;
+  z-index:7;
+  text-align:center;
+}
+
+.hypothesis-feedback p{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(16px,1.7vw,21px);
+  line-height:1.48;
+  margin:0;
+}
+
+.hypothesis-feedback.wrong{
+  background:linear-gradient(135deg,#f3d9c8,#e8b7a5 55%,#d99b8c);
+  border-color:#ffc4b3;
+}
+
+.hypothesis-feedback.wrong .paper-kicker{color:#a7352d}
+.hypothesis-feedback.wrong p{color:#7d211d}
+
+.hypothesis-feedback.correct{width:min(510px,50vw)}
+
+.hypothesis-option.selected-correct,
+.hypothesis-option.selected-correct:hover{
+  border-color:#65e6a4;
+  background:linear-gradient(110deg,#104a3a,#176447);
+  color:#f1fff7;
+  box-shadow:0 0 0 1px #65e6a455,0 9px 26px #0006;
+  transform:none;
+  cursor:default;
+}
+
+.hypothesis-option.selected-correct .option-letter{
+  color:#082b1d;
+  background:#8bf0b6;
+  border-color:#b7ffd2;
+}
+
+.hypothesis-option:disabled{cursor:default}
+
+/* CELL ZOOM */
+
+.cell-zoom-scene{
+  padding:2.5vh 4vw 3vh;
+  background:linear-gradient(115deg,rgba(3,12,28,.78),rgba(4,18,43,.58) 48%,rgba(2,9,23,.76));
+}
+
+.cell-zoom-heading{
+  text-align:center;
+  margin:0 auto 1.5vh;
+  position:relative;
+  z-index:1;
+}
+
+.cell-zoom-heading h1{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(30px,3.4vw,44px);
+  margin:8px 0;
+  text-shadow:0 5px 25px #0009;
+}
+
+.cell-zoom-heading p{
+  color:#c4dced;
+  margin:0;
+  font-size:15px;
+}
+
+.cell-zoom-heading em{color:#a4edc6}
+
+.cell-visual-stage{
+  max-width:1120px;
+  height:min(64vh,570px);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1.05fr 50px .95fr;
+  align-items:center;
+  gap:15px;
+}
+
+.cell-art-wrap{
+  display:grid;
+  place-items:center;
+  min-width:0;
+}
+
+.algae-cell-art{
+  width:100%;
+  max-height:55vh;
+  overflow:visible;
+  filter:drop-shadow(0 12px 35px #0007);
+}
+
+.zoom-connector{
+  font-size:46px;
+  color:#82dcff;
+  text-align:center;
+  text-shadow:0 0 22px #45cfff;
+  transform:rotate(0deg);
+}
+
+.membrane-zoom-card{
+  padding:20px 22px 17px;
+  border:1px solid #9edcf566;
+  border-radius:20px;
+  background:linear-gradient(145deg,#09213ce8,#07172de8);
+  box-shadow:0 18px 45px #0008,inset 0 1px #d4f6ff22;
+}
+
+.zoom-label{
+  font-size:10px;
+  letter-spacing:2.5px;
+  color:#8ce7ff;
+  font-weight:800;
+}
+
+.membrane-art{
+  width:100%;
+  display:block;
+  margin:7px 0 2px;
+  overflow:visible;
+}
+
+.membrane-zoom-card p{
+  margin:4px 0 0;
+  color:#d5e9f7;
+  font-size:14px;
+  line-height:1.55;
+  text-align:center;
+}
+
+.cell-zoom-footer{
+  max-width:1120px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid #b7dff322;
+  padding-top:12px;
+}
+
+.cell-zoom-footer>span{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#9bc3dc;
+  font-weight:700;
+}
+
+/* CONNECTION SCENE */
+
+.connection-scene{
+  position:absolute;
+  inset:72px 0 0;
+  overflow:hidden;
+  background:#061326;
+}
+
+.connection-peter,
+.connection-nagel{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  transition:width 1.2s cubic-bezier(.65,0,.25,1),left 1.2s cubic-bezier(.65,0,.25,1);
+}
+
+.connection-peter{
+  left:0;
+  width:100%;
+  z-index:1;
+}
+
+.connection-peter-background,
+.connection-nagel-background{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+}
+
+.connection-peter-background{
+  background-image:url("mysterious_lab.png");
+}
+
+.connection-nagel-background{
+  background-image:
+    linear-gradient(135deg,rgba(45,25,12,.18),rgba(30,17,9,.35)),
+    url("nagel_lab.png");
+  background-position:center;
+}
+
+.connection-nagel{
+  left:100%;
+  width:50%;
+  z-index:1;
+  background:linear-gradient(135deg,#50321f,#1d120d);
+}
+
+.connection-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,rgba(3,12,28,.48),rgba(3,12,28,.15) 55%,rgba(2,9,23,.6));
+  z-index:1;
+}
+
+.connection-scientist{
+  position:absolute;
+  left:50%;
+  bottom:9%;
+  transform:translateX(-50%);
+  width:min(34vw,330px);
+  text-align:center;
+  z-index:3;
+}
+
+.connection-scientist img{
+  display:block;
+  width:100%;
+  max-height:48vh;
+  object-fit:contain;
+  filter:drop-shadow(0 15px 24px #000b);
+}
+
+.connection-scientist-name{
+  margin-top:8px;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(22px,2.5vw,32px);
+  font-weight:700;
+  color:#f0f8ff;
+  text-shadow:0 3px 14px #000;
+}
+
+.connection-lab-label{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:3%;
+  text-align:center;
+  font-size:9px;
+  letter-spacing:3px;
+  font-weight:800;
+  color:#b5d8ef;
+  z-index:3;
+}
+
+.connection-paper{
+  position:absolute;
+  width:min(480px,42vw);
+  padding:28px 34px 25px;
+  text-align:center;
+  z-index:5;
+}
+
+.connection-thought-paper{
+  top:7%;
+  left:50%;
+  transform:translateX(-50%);
+  animation:connectionPaperIn .7s ease both;
+}
+
+.connection-paper p{
+  min-height:2em;
+  margin:0;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(17px,2vw,23px);
+  line-height:1.45;
+  color:var(--ink);
+}
+
+@keyframes connectionPaperIn{
+  from{opacity:0;transform:translate(-50%,-20px) rotate(-1deg)}
+  to{opacity:1;transform:translate(-50%,0) rotate(0)}
+}
+
+/* SPLIT SCREEN */
+
+.connection-scene.split .connection-peter{
+  width:50%;
+  left:0;
+}
+
+.connection-scene.split .connection-nagel{
+  left:50%;
+}
+
+.connection-scene.split .connection-peter-background,
+.connection-scene.split .connection-nagel-background{
+  background-position:center;
+}
+
+.connection-scene.split .connection-peter .connection-overlay{
+  background:linear-gradient(110deg,rgba(3,12,28,.42),rgba(3,12,28,.2) 55%,rgba(2,9,23,.55));
+}
+
+.connection-scene.split .connection-nagel-background{
+  background-image:
+    linear-gradient(120deg,rgba(61,35,17,.20),rgba(35,19,9,.42)),
+    url("nagel_lab.png");
+  background-position:center;
+  background-size:cover;
+}
+
+.connection-scene.split .connection-nagel .connection-overlay{
+  background:linear-gradient(
+    180deg,
+    rgba(54,31,16,.20),
+    rgba(46,25,12,.28) 55%,
+    rgba(20,11,6,.58)
+  );
+}
+
+/* BOTH SCIENTISTS: CENTERED AND BOTTOM-ALIGNED */
+
+.connection-scene.split .connection-peter .connection-scientist,
+.connection-scene.split .connection-nagel .connection-scientist{
+  position:absolute;
+  left:50%;
+  top:auto;
+  bottom:14%;
+  width:min(25vw,270px);
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  z-index:3;
+}
+
+/* Identical image frames */
+
+.connection-scene.split .connection-scientist img{
+  display:block;
+  width:100%;
+  height:clamp(180px,32vh,260px);
+  max-height:none;
+  object-fit:contain;
+  object-position:center bottom;
+  margin:0;
+}
+
+/* Nagel's portrait frame */
+
+.connection-scene.split .connection-nagel-scientist img{
+  object-fit:cover;
+  object-position:center 25%;
+  border:2px solid #e6c49a99;
+  border-radius:12px;
+  box-shadow:0 12px 35px #0009,0 0 25px #c58b5422;
+}
+
+.connection-scene.split .connection-scientist-name{
+  margin-top:8px;
+  font-size:clamp(19px,2vw,27px);
+  line-height:1.2;
+}
+
+.connection-institute-label{
+  margin-top:6px;
+  color:#f0d2ad;
+  font-size:clamp(7px,.72vw,9px);
+  line-height:1.55;
+  letter-spacing:1.2px;
+  font-weight:800;
+  text-shadow:0 2px 8px #000;
+}
+
+/* DIVIDER */
+
+.connection-divider{
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:2px;
+  background:linear-gradient(180deg,transparent,#8eeaffaa 15%,#8eeaffaa 85%,transparent);
+  box-shadow:0 0 20px #4bcfff66;
+  opacity:0;
+  z-index:4;
+  transition:opacity .6s ease;
+}
+
+.connection-scene.split .connection-divider{opacity:1}
+
+/* PHONE */
+
+.connection-phone{
+  position:absolute;
+  top:43%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(.6);
+  width:62px;
+  height:62px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:linear-gradient(145deg,#b8f5ff,#4bbfff);
+  color:#06203b;
+  font-size:28px;
+  box-shadow:0 0 30px #4bcfff88,0 8px 25px #0008;
+  opacity:0;
+  z-index:6;
+  transition:opacity .5s ease,transform .5s ease;
+}
+
+.connection-phone.show{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+.phone-ring{
+  position:absolute;
+  inset:-9px;
+  border:2px solid #8deaffaa;
+  border-radius:50%;
+  animation:phonePulse 1.5s ease-out infinite;
+}
+
+.phone-icon{
+  position:relative;
+  z-index:1;
+}
+
+@keyframes phonePulse{
+  0%{transform:scale(.85);opacity:.9}
+  100%{transform:scale(1.55);opacity:0}
+}
+
+/* DIALOGUE */
+
+.connection-dialogue-paper{
+  left:50%;
+  bottom:2%;
+  transform:translateX(-50%);
+  width:min(620px,66vw);
+  padding:22px 38px 20px;
+  opacity:0;
+  transition:opacity .6s ease;
+}
+
+.connection-dialogue-paper.show{opacity:1}
+
+.connection-dialogue-paper p{
+  font-size:clamp(15px,1.65vw,20px);
+}
+
+.connection-next-wrap{
+  position:absolute;
+  right:3%;
+  bottom:2.5%;
+  z-index:8;
+}
+
+.connection-next{
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .5s ease;
+  margin-top:0;
+}
+
+.connection-next.show-next{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.connection-scene .hidden{display:none !important}
+
+.typewriter-cursor{
+  display:inline-block;
+  width:2px;
+  height:1em;
+  margin-left:3px;
+  vertical-align:-2px;
+  background:currentColor;
+  animation:cursorBlink .75s steps(2,start) infinite;
+}
+
+@keyframes cursorBlink{
+  to{visibility:hidden}
+}
+
+.hidden{display:none !important}
+
+/* RESPONSIVE */
+
+@media(max-width:760px){
+
+  body{overflow:auto}
+  .game{min-height:100vh}
+
+  .topbar{
+    height:60px;
+    padding:0 18px;
+  }
+
+  .mission-label{
+    font-size:8px;
+    letter-spacing:1px;
+  }
+
+  .scene{inset:60px 0 0}
+
+  .intro{min-height:calc(100vh - 60px)}
+
+  .intro-copy{
+    left:7%;
+    top:7%;
+    right:7%;
+    text-align:center;
+  }
+
+  .intro-copy h1{
+    font-size:36px;
+    margin:10px 0;
+  }
+
+  .scientist-stage{
+    top:48%;
+    width:70vw;
+  }
+
+  .peter-portrait{max-height:38vh}
+  .start-button{bottom:5%}
+  .intro .bottom-hint{bottom:1%}
+
+  .speech-paper{
+    top:5%;
+    width:88vw;
+    padding:28px 25px 68px;
+  }
+
+  .story-scientist{
+    bottom:6%;
+    width:58vw;
+  }
+
+  .story-scientist img{max-height:38vh}
+
+  .experiment-scene{padding:22px 17px 90px}
+
+  .experiment-heading h1{font-size:29px}
+
+  .experiment-layout{
+    grid-template-columns:1fr;
+    gap:18px;
+    margin-top:20px;
+  }
+
+  .dish-wrap{height:250px}
+  .dish-caption{font-size:22px}
+
+  .light-controls{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+  }
+
+  .control-title,
+  .control-footnote{grid-column:1/-1}
+
+  .light-choice{
+    padding:12px 9px;
+    gap:8px;
+  }
+
+  .light-choice strong{font-size:10px}
+  .light-choice small{font-size:9px}
+
+  .light-icon{
+    width:29px;
+    height:29px;
+    flex-basis:29px;
+  }
+
+  .choice-arrow{display:none}
+
+  .scientist-mini{
+    bottom:10px;
+    left:14px;
+  }
+
+  .scientist-mini img{
+    width:42px;
+    height:42px;
+  }
+
+  .result-paper,
+  .result-paper.success{
+    top:auto;
+    bottom:65px;
+    left:50%;
+    right:auto;
+    transform:translateX(-50%);
+    width:calc(100vw - 28px);
+    padding:23px 25px 19px;
+  }
+
+  .result-paper p{font-size:17px}
+
+  .light-beam{
+    right:0;
+    top:43%;
+    width:100%;
+    height:105px;
+    transform:translateY(-50%);
+  }
+
+  .hypothesis-scene{
+    min-height:calc(100vh - 60px);
+    padding:28px 16px 160px;
+  }
+
+  .hypothesis-header{margin:1vh auto 24px}
+  .hypothesis-header h1{font-size:34px}
+
+  .hypothesis-header p{
+    font-size:14px;
+    line-height:1.4;
+  }
+
+  .hypothesis-options{gap:10px}
+
+  .hypothesis-option{
+    min-height:75px;
+    padding:13px 14px;
+    gap:12px;
+    font-size:13px;
+  }
+
+  .option-letter{
+    flex-basis:32px;
+    height:32px;
+  }
+
+  .hypothesis-feedback,
+  .hypothesis-feedback.correct{
+    left:12px;
+    right:12px;
+    bottom:15px;
+    width:auto;
+    padding:23px 24px 18px;
+  }
+
+  #testQuestionScene.hypothesis-scene{padding-bottom:160px}
+
+  .cell-zoom-scene{
+    padding:22px 15px 30px;
+    overflow:auto;
+  }
+
+  .cell-zoom-heading h1{font-size:29px}
+  .cell-zoom-heading p{font-size:13px}
+
+  .cell-visual-stage{
+    height:auto;
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+
+  .algae-cell-art{
+    width:min(100%,430px);
+    max-height:34vh;
+  }
+
+  .zoom-connector{
+    font-size:32px;
+    transform:rotate(90deg);
+    line-height:1;
+  }
+
+  .membrane-zoom-card{
+    width:100%;
+    padding:14px 16px;
+  }
+
+  .membrane-art{max-height:190px}
+
+  .membrane-zoom-card p{font-size:12px}
+
+  .cell-zoom-footer{
+    margin-top:15px;
+    gap:12px;
+  }
+
+  .cell-zoom-footer>span{
+    font-size:8px;
+    letter-spacing:1px;
+  }
+
+  /* CONNECTION SCENE ON MOBILE */
+
+  .connection-scene{inset:60px 0 0}
+
+  .connection-scientist{
+    width:min(58vw,270px);
+    bottom:12%;
+  }
+
+  .connection-scientist img{max-height:35vh}
+
+  .connection-paper{
+    width:88vw;
+    padding:25px 24px 22px;
+  }
+
+  .connection-paper p{font-size:17px}
+
+  .connection-scene.split .connection-peter .connection-scientist,
+  .connection-scene.split .connection-nagel .connection-scientist{
+    width:43vw;
+    max-width:190px;
+    left:50%;
+    top:auto;
+    bottom:20%;
+    transform:translateX(-50%);
+  }
+
+  .connection-scene.split .connection-scientist img{
+    width:100%;
+    height:clamp(115px,21vh,170px);
+    max-height:none;
+  }
+
+  .connection-scene.split .connection-nagel-scientist img{
+    object-fit:cover;
+    object-position:center 25%;
+    border-radius:9px;
+  }
+
+  .connection-scene.split .connection-scientist-name{
+    font-size:clamp(15px,4vw,20px);
+    margin-top:5px;
+  }
+
+  .connection-lab-label{
+    font-size:7px;
+    letter-spacing:1.5px;
+  }
+
+  .connection-thought-paper{top:5%}
+
+  .connection-dialogue-paper{
+    bottom:2%;
+    width:94vw;
+    padding:18px 21px 17px;
+  }
+
+  .connection-dialogue-paper p{
+    font-size:14px;
+    line-height:1.4;
+  }
+
+  .connection-phone{
+    top:48%;
+    width:48px;
+    height:48px;
+    font-size:22px;
+  }
+
+  .connection-next-wrap{
+    right:3%;
+    bottom:1%;
+  }
+
+  .connection-institute-label{
+    font-size:6px;
+    letter-spacing:.5px;
+    line-height:1.4;
+    margin-top:4px;
+  }
+}
+
+/* SHORT DESKTOP SCREENS */
+
+@media(max-height:650px) and (min-width:761px){
+
+  .connection-scene.split .connection-peter .connection-scientist,
+  .connection-scene.split .connection-nagel .connection-scientist{
+    bottom:14%;
+  }
+
+  .connection-scene.split .connection-scientist img{
+    height:clamp(145px,27vh,190px);
+    max-height:none;
+  }
+
+  .connection-scene.split .connection-scientist-name{
+    font-size:20px;
+  }
+
+  .connection-dialogue-paper{padding:15px 30px}
+}
+
+/* FINAL FIX: ALIGN THE ACTUAL BOTTOM EDGES OF BOTH PHOTOS */
+
+.connection-scene.split .connection-peter .connection-scientist,
+.connection-scene.split .connection-nagel .connection-scientist {
+  top: 30%;
+  bottom: auto;
+  height: auto;
+}
+
+.connection-scene.split .connection-peter .connection-scientist img,
+.connection-scene.split .connection-nagel .connection-scientist img {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 32vh, 260px);
+  object-fit: cover;
+  object-position: center center;
+  margin: 0;
+}
+
+/* Keep both names below the aligned photos */
+.connection-scene.split .connection-scientist-name {
+  margin-top: 8px;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .connection-scene.split .connection-peter .connection-scientist,
+  .connection-scene.split .connection-nagel .connection-scientist {
+    top: 30%;
+    bottom: auto;
+    width: 43vw;
+    max-width: 190px;
+  }
+
+  .connection-scene.split .connection-peter .connection-scientist img,
+  .connection-scene.split .connection-nagel .connection-scientist img {
+    height: clamp(115px, 21vh, 170px);
+    object-fit: cover;
+  }
+}
+/* ==================================================
+   NAGEL INJECTION + QUESTION SCENES
+================================================== */
+
+/* Shared scene background */
+
+.nagel-scene {
+  position: absolute;
+  inset: 72px 0 0;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #24170f;
+  background-image:
+    linear-gradient(
+      110deg,
+      rgba(30, 19, 13, .82),
+      rgba(44, 27, 17, .58) 48%,
+      rgba(22, 16, 13, .82)
+    ),
+    url("nagel_lab.png");
+  background-position: center;
+  background-size: cover;
+  color: #f7edda;
+}
+
+.nagel-scene-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 48% 48%, transparent 20%, rgba(10, 8, 7, .38) 100%),
+    linear-gradient(180deg, rgba(20, 13, 9, .12), rgba(15, 10, 8, .48));
+}
+
+.nagel-scene > *:not(.nagel-scene-shade) {
+  position: absolute;
+  z-index: 1;
+}
+
+/* Portrait */
+
+.nagel-portrait {
+  top: 24px;
+  right: 4.2%;
+  width: clamp(125px, 13vw, 190px);
+  text-align: center;
+  z-index: 5 !important;
+}
+
+.nagel-portrait img {
+  display: block;
+  width: 100%;
+  height: clamp(112px, 17vh, 165px);
+  object-fit: cover;
+  object-position: center 28%;
+  border: 2px solid rgba(237, 211, 166, .72);
+  border-radius: 5px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .45);
+}
+
+.nagel-portrait-name {
+  margin-top: 7px;
+  color: #f4e3c4;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(13px, 1.2vw, 17px);
+  font-weight: 700;
+}
+
+.nagel-portrait-role {
+  margin-top: 2px;
+  color: #d3b995;
+  font-size: clamp(9px, .75vw, 11px);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Top speech paper */
+
+.nagel-speech {
+  top: 28px;
+  right: 22%;
+  width: min(43%, 560px);
+  min-height: 100px;
+  padding: 18px 24px 17px;
+  z-index: 4 !important;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+
+.nagel-speech.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nagel-speech p,
+.nagel-lab-note p,
+.nagel-question-feedback p {
+  margin: 8px 0 0;
+  color: #34271b;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(13px, 1.15vw, 17px);
+  line-height: 1.55;
+}
+
+.nagel-speech .paper-kicker,
+.nagel-lab-note .paper-kicker,
+.nagel-question-feedback .paper-kicker {
+  color: #86633e;
+  font-size: 9px;
+  letter-spacing: .16em;
+  font-weight: 800;
+}
+
+/* Experiment stage */
+
+.nagel-injection-stage {
+  left: 4%;
+  right: 4%;
+  top: 190px;
+  bottom: 76px;
+  z-index: 2 !important;
+}
+
+.nagel-oocyte-wrap {
+  position: absolute;
+  left: 31%;
+  top: 13%;
+  width: clamp(180px, 22vw, 290px);
+  opacity: 0;
+  transform: scale(.86);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.nagel-oocyte-wrap.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.nagel-oocyte {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 230, 173, .9);
+  box-shadow:
+    0 0 24px rgba(255, 207, 123, .23),
+    0 0 65px rgba(243, 175, 85, .12),
+    inset 0 0 25px rgba(255, 255, 255, .25);
+  background: #e8cf8e;
+}
+
+.nagel-oocyte-animal {
+  position: absolute;
+  inset: 0 0 48%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, #896348 0%, #64432f 55%, #3b2b22 100%);
+}
+
+.nagel-oocyte-vegetal {
+  position: absolute;
+  inset: 50% 0 0;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background:
+    radial-gradient(ellipse at 50% 0%, #f5e4ad 0%, #e8d18e 58%, #c9a968 100%);
+}
+
+.nagel-oocyte-membrane {
+  position: absolute;
+  inset: 0;
+  border: 3px solid rgba(255, 239, 195, .7);
+  border-radius: 50%;
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, .25);
+}
+
+.nagel-object-label {
+  margin-top: 13px;
+  color: #f1dfbd;
+  text-align: center;
+  font-size: clamp(11px, .9vw, 13px);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-shadow: 0 2px 6px #160e09;
+}
+
+.nagel-oocyte-ripple {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(123, 241, 255, .95);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.3);
+  pointer-events: none;
+}
+
+.nagel-oocyte.injecting .nagel-oocyte-ripple {
+  animation: nagelOocyteRipple 1.2s ease-out 2;
+}
+
+@keyframes nagelOocyteRipple {
+  0% { opacity: .9; transform: translate(-50%, -50%) scale(.3); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(9); }
+}
+
+.nagel-rna-particle {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #8af1ff;
+  box-shadow: 0 0 12px 5px rgba(104, 232, 255, .7);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.nagel-oocyte.injecting .nagel-rna-particle {
+  animation: nagelRnaEnter 1.1s ease-in forwards;
+}
+
+@keyframes nagelRnaEnter {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(80%, 15%) scale(.6); }
+}
+
+/* RNA vial */
+
+.nagel-rna-vial-wrap {
+  position: absolute;
+  left: 62%;
+  top: 30%;
+  width: clamp(70px, 8vw, 105px);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+.nagel-rna-vial-wrap.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nagel-rna-vial {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 8px 15px rgba(0, 0, 0, .35));
+}
+
+.nagel-rna-vial-wrap.drained #nagelVialLiquid {
+  opacity: .08;
+  transition: opacity .9s ease;
+}
+
+.nagel-rna-vial-wrap.drained #nagelVialRna {
+  opacity: .12;
+  transition: opacity .9s ease;
+}
+
+/* Lab note */
+
+.nagel-lab-note {
+  left: 5%;
+  bottom: 12%;
+  width: min(245px, 23vw);
+  padding: 13px 18px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+
+.nagel-lab-note.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nagel-lab-note p {
+  font-size: clamp(12px, .95vw, 14px);
+}
+
+/* Draggable needle */
+
+.nagel-needle {
+  position: absolute;
+  left: 66%;
+  top: 61%;
+  width: clamp(125px, 17vw, 210px);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  z-index: 8 !important;
+  transform: rotate(-35deg);
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .5));
+  transition: filter .2s ease;
+}
+
+.nagel-needle svg {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+
+.nagel-needle:hover {
+  filter: drop-shadow(0 0 10px rgba(117, 230, 255, .5));
+}
+
+.nagel-needle:active {
+  cursor: grabbing;
+}
+
+.nagel-needle.injected {
+  pointer-events: none;
+  cursor: default;
+  opacity: .7;
+  transition: left .45s ease, top .45s ease, opacity .5s ease;
+}
+
+/* Incubation timer */
+
+.nagel-incubation {
+  position: absolute;
+  left: 5%;
+  bottom: 7%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.nagel-incubation.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nagel-incubation-ring {
+  --nagel-progress: 0%;
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #2d2119 58%, transparent 60%),
+    conic-gradient(#f2b35e var(--nagel-progress), rgba(255, 255, 255, .16) 0);
+  box-shadow: 0 0 18px rgba(246, 173, 79, .18);
+  color: #ffe5b6;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.nagel-incubation-copy {
+  color: #f4e4c9;
+  text-shadow: 0 2px 5px #160e09;
+}
+
+#nagelIncubationTitle {
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 800;
+}
+
+#nagelIncubationSubtitle {
+  margin-top: 4px;
+  color: #d6bd99;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Channel proteins appearing on the oocyte */
+
+.nagel-membrane-proteins {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.nagel-channel-protein {
+  position: absolute;
+  width: 13px;
+  height: 23px;
+  border: 1px solid rgba(255, 229, 174, .9);
+  border-radius: 45% 45% 40% 40%;
+  background: linear-gradient(135deg, #ffe2a0, #f39a3c 55%, #b95d24);
+  box-shadow: 0 0 12px rgba(255, 169, 69, .7);
+  opacity: 0;
+  transform: scale(.2) translateY(-12px);
+  transition: opacity .45s ease, transform .55s cubic-bezier(.2, .8, .2, 1);
+}
+
+.nagel-channel-protein:nth-child(1) { left: 19%; top: 18%; }
+.nagel-channel-protein:nth-child(2) { left: 49%; top: 5%; }
+.nagel-channel-protein:nth-child(3) { right: 15%; top: 27%; }
+.nagel-channel-protein:nth-child(4) { right: 10%; bottom: 25%; }
+.nagel-channel-protein:nth-child(5) { left: 31%; bottom: 7%; }
+.nagel-channel-protein:nth-child(6) { left: 5%; top: 56%; }
+
+.nagel-channel-protein.show {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Membrane magnification card */
+
+.nagel-membrane-card {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  width: min(390px, 35vw);
+  padding: 12px 15px 8px;
+  opacity: 0;
+  transform: translateY(12px) scale(.97);
+  transition: opacity .7s ease, transform .7s ease;
+  background: rgba(235, 224, 199, .96);
+  border: 1px solid rgba(255, 239, 203, .8);
+  border-radius: 7px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, .4);
+  z-index: 4 !important;
+}
+
+.nagel-membrane-card.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.nagel-membrane-heading {
+  color: #493725;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(11px, .9vw, 14px);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.nagel-membrane-svg {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.nagel-lipid-layer circle {
+  fill: url(#nagelLipidGradient);
+  stroke: rgba(76, 106, 91, .8);
+  stroke-width: 1;
+}
+
+/* Bottom next button */
+
+#nagelInjectionNextButton,
+#nagelQuestionNextButton {
+  left: 50%;
+  bottom: 18px;
+  z-index: 10 !important;
+  transform: translateX(-50%) translateY(8px);
+  opacity: 0;
+  transition: opacity .45s ease, transform .45s ease;
+}
+
+#nagelInjectionNextButton.show,
+#nagelQuestionNextButton.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Transition from the split-screen phone call */
+
+.connection-scene.nagel-transition-out {
+  pointer-events: none;
+}
+
+.connection-scene.nagel-transition-out .connection-peter,
+.connection-scene.nagel-transition-out .connection-peter-background {
+  opacity: 0 !important;
+  transition: opacity .75s ease;
+}
+
+.connection-scene.nagel-transition-out .connection-nagel-background {
+  transform: scale(2.05) translateX(-10%);
+  transform-origin: 75% 50%;
+  transition: transform 1s ease, opacity .8s ease;
+}
+
+.connection-scene.nagel-transition-out .connection-nagel {
+  transform: scale(1.12);
+  transform-origin: 75% 50%;
+  transition: transform 1s ease;
+}
+
+.connection-scene.nagel-transition-out .connection-phone,
+.connection-scene.nagel-transition-out .connectionDialoguePaper,
+.connection-scene.nagel-transition-out .connectionNextButton {
+  opacity: 0 !important;
+  transition: opacity .35s ease;
+}
+
+.connection-scene.nagel-transition-out {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+/* Question scene */
+
+.nagel-question-content {
+  position: absolute;
+  left: 7%;
+  top: 8%;
+  width: min(66%, 850px);
+  max-height: 82%;
+  overflow-y: auto;
+  padding: 12px 10px 24px;
+  z-index: 3 !important;
+}
+
+.nagel-question-content .eyebrow {
+  color: #f0c88f;
+  font-size: clamp(10px, .85vw, 12px);
+  letter-spacing: .2em;
+  font-weight: 800;
+}
+
+.nagel-question-content h1 {
+  margin: 13px 0 8px;
+  color: #fff1d9;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(25px, 3vw, 43px);
+  line-height: 1.15;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, .35);
+}
+
+.nagel-question-subtitle {
+  margin: 0 0 23px;
+  color: #d9c09c;
+  font-size: clamp(10px, .9vw, 13px);
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.nagel-question-options {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+}
+
+.nagel-question-options .hypothesis-option {
+  width: 100%;
+  text-align: left;
+  min-height: 58px;
+  line-height: 1.45;
+}
+
+.nagel-question-options .hypothesis-option > span:last-child {
+  flex: 1;
+}
+
+.nagel-question-feedback {
+  position: relative;
+  width: min(100%, 650px);
+  margin-top: 19px;
+  padding: 15px 21px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+
+.nagel-question-feedback.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Small screens */
+
+@media (max-width: 760px) {
+  .nagel-scene {
+    inset: 60px 0 0;
+  }
+
+  .nagel-portrait {
+    top: 12px;
+    right: 4%;
+    width: 100px;
+  }
+
+  .nagel-portrait img {
+    height: 92px;
+  }
+
+  .nagel-speech {
+    top: 12px;
+    left: 4%;
+    right: auto;
+    width: calc(88% - 112px);
+    min-height: 90px;
+    padding: 12px 14px;
+  }
+
+  .nagel-speech p {
+    font-size: 11px;
+  }
+
+  .nagel-injection-stage {
+    top: 150px;
+    left: 3%;
+    right: 3%;
+    bottom: 65px;
+  }
+
+  .nagel-oocyte-wrap {
+    left: 20%;
+    top: 12%;
+    width: clamp(145px, 43vw, 210px);
+  }
+
+  .nagel-rna-vial-wrap {
+    left: 67%;
+    top: 30%;
+    width: 65px;
+  }
+
+  .nagel-lab-note {
+    left: 3%;
+    bottom: 3%;
+    width: 155px;
+    padding: 9px 12px;
+  }
+
+  .nagel-needle {
+    left: 60%;
+    top: 60%;
+    width: 125px;
+  }
+
+  .nagel-incubation {
+    left: 3%;
+    bottom: 3%;
+    gap: 9px;
+  }
+
+  .nagel-incubation-ring {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    font-size: 12px;
+  }
+
+  .nagel-membrane-card {
+    right: 3%;
+    bottom: 3%;
+    width: min(230px, 58vw);
+    padding: 8px;
+  }
+
+  .nagel-question-content {
+    left: 4%;
+    top: 18%;
+    width: 92%;
+    max-height: 76%;
+    padding: 5px;
+  }
+
+  .nagel-question-content h1 {
+    font-size: clamp(22px, 6vw, 30px);
+  }
+
+  .nagel-question-subtitle {
+    font-size: 9px;
+    margin-bottom: 15px;
+  }
+
+  .nagel-question-options {
+    gap: 8px;
+  }
+
+  .nagel-question-options .hypothesis-option {
+    min-height: 52px;
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  #nagelInjectionNextButton,
+  #nagelQuestionNextButton {
+    bottom: 10px;
+  }
+}
+
+/* ==================================================
+   GEORG NAGEL SCENES — VISUAL LAYOUT FIX
+   Append this block at the very end of style.css
+================================================== */
+
+/* Warm brown laboratory background */
+#nagelInjectionScene,
+#nagelQuestionScene {
+  background:
+    linear-gradient(
+      110deg,
+      rgba(20, 13, 8, .70),
+      rgba(35, 23, 13, .48) 48%,
+      rgba(15, 10, 7, .72)
+    ),
+    url("nagel_lab.png") center center / cover no-repeat;
+  overflow: hidden;
+}
+
+.nagel-scene-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 10, 6, .16),
+      transparent 55%,
+      rgba(12, 8, 5, .25)
+    );
+}
+
+/* ------------------------------
+   NAGEL PORTRAIT — RIGHT SIDE
+------------------------------ */
+
+.nagel-portrait {
+  position: absolute;
+  z-index: 3;
+  top: 3%;
+  right: 4%;
+  left: auto;
+  width: clamp(125px, 16vw, 190px);
+  text-align: center;
+}
+
+.nagel-portrait img {
+  display: block;
+  width: 100%;
+  height: clamp(125px, 22vh, 205px);
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 9px 18px #000b);
+}
+
+.nagel-portrait-name {
+  margin-top: 5px;
+  color: #fff1d9;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(16px, 1.7vw, 21px);
+  font-weight: 700;
+  text-shadow: 0 2px 9px #000;
+}
+
+.nagel-portrait-role {
+  margin-top: 3px;
+  color: #e0c8a7;
+  font-size: 9px;
+  line-height: 1.4;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 7px #000;
+}
+
+/* ------------------------------
+   SMALLER SPEECH PARCHMENT
+------------------------------ */
+
+.nagel-speech {
+  position: absolute;
+  z-index: 4;
+  top: 4%;
+  left: 4%;
+  right: auto;
+  width: min(390px, 42vw);
+  min-height: 0;
+  max-height: 25vh;
+  overflow: hidden;
+  padding: 23px 27px 19px;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(-10px) rotate(-.5deg);
+  transition:
+    opacity .5s ease,
+    transform .5s ease;
+}
+
+.nagel-speech.show {
+  opacity: 1;
+  transform: translateY(0) rotate(0);
+}
+
+.nagel-speech .paper-pin {
+  top: 7px;
+}
+
+.nagel-speech .paper-kicker {
+  margin-bottom: 8px;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.nagel-speech p {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(12px, 1.15vw, 15px);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+/* ------------------------------
+   EXPERIMENT STAGE
+------------------------------ */
+
+.nagel-injection-stage {
+  position: absolute;
+  z-index: 2;
+  left: 3%;
+  right: 3%;
+  top: 33%;
+  bottom: 7%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Oocyte */
+.nagel-oocyte-wrap {
+  position: absolute;
+  left: 16%;
+  top: 13%;
+  width: clamp(135px, 17vw, 205px);
+  text-align: center;
+}
+
+.nagel-oocyte {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 229, 174, .85);
+  background:
+    radial-gradient(
+      circle at 34% 29%,
+      #fff0c4 0%,
+      #e7bd77 25%,
+      #bd8751 58%,
+      #805334 100%
+    );
+  box-shadow:
+    inset -13px -15px 28px rgba(67, 36, 16, .35),
+    inset 8px 8px 22px rgba(255, 245, 208, .45),
+    0 9px 25px #0008,
+    0 0 22px rgba(255, 197, 119, .2);
+  transition: box-shadow .5s ease;
+}
+
+.nagel-oocyte-animal {
+  position: absolute;
+  inset: 0 0 48%;
+  border-radius: 50% 50% 0 0;
+  background:
+    radial-gradient(
+      ellipse at 40% 30%,
+      rgba(255, 240, 194, .8),
+      rgba(210, 160, 94, .2) 70%
+    );
+}
+
+.nagel-oocyte-vegetal {
+  position: absolute;
+  inset: 48% 0 0;
+  border-radius: 0 0 50% 50%;
+  background:
+    radial-gradient(
+      ellipse at 45% 20%,
+      rgba(131, 77, 42, .12),
+      rgba(80, 46, 28, .48)
+    );
+}
+
+.nagel-oocyte-membrane {
+  position: absolute;
+  inset: 3px;
+  border: 2px solid rgba(255, 247, 213, .6);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.nagel-object-label {
+  margin-top: 8px;
+  color: #fff0d4;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-shadow: 0 2px 7px #000;
+}
+
+/* Oocyte ripple */
+.nagel-oocyte-ripple {
+  position: absolute;
+  inset: 12%;
+  border: 2px solid rgba(255, 245, 202, .8);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nagel-oocyte-ripple.animate {
+  animation: nagelOocyteRipple 1.2s ease-out 2;
+}
+
+@keyframes nagelOocyteRipple {
+  0% {
+    transform: scale(.65);
+    opacity: .8;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+/* ChR2 proteins on the membrane */
+.nagel-membrane-proteins {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+
+.nagel-membrane-proteins.visible {
+  opacity: 1;
+}
+
+.nagel-channel-protein {
+  position: absolute;
+  width: 8px;
+  height: 19px;
+  border: 1px solid #fff0b5;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #d76b29, #ffd17a, #b85b25);
+  box-shadow: 0 0 8px #ffc66b;
+}
+
+.nagel-channel-protein:nth-child(1) {
+  top: 12%;
+  left: 48%;
+}
+
+.nagel-channel-protein:nth-child(2) {
+  top: 30%;
+  right: 9%;
+  transform: rotate(45deg);
+}
+
+.nagel-channel-protein:nth-child(3) {
+  bottom: 18%;
+  right: 19%;
+  transform: rotate(65deg);
+}
+
+.nagel-channel-protein:nth-child(4) {
+  bottom: 8%;
+  left: 48%;
+}
+
+.nagel-channel-protein:nth-child(5) {
+  bottom: 28%;
+  left: 10%;
+  transform: rotate(-45deg);
+}
+
+.nagel-channel-protein:nth-child(6) {
+  top: 28%;
+  left: 10%;
+  transform: rotate(-55deg);
+}
+
+.nagel-oocyte.expressed {
+  box-shadow:
+    inset -13px -15px 28px rgba(67, 36, 16, .35),
+    0 0 22px rgba(255, 204, 115, .45),
+    0 0 42px rgba(255, 190, 92, .2);
+}
+
+/* RNA particle */
+.nagel-rna-particle {
+  position: absolute;
+  left: 12%;
+  top: 48%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #75eaff;
+  box-shadow: 0 0 12px #75eaff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nagel-rna-particle.travel {
+  opacity: 1;
+  animation: nagelRnaTravel 1.3s ease-in forwards;
+}
+
+@keyframes nagelRnaTravel {
+  0% {
+    transform: translate(80px, -20px) scale(.5);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------
+   RNA VIAL — SMALL
+------------------------------ */
+
+.nagel-rna-vial-wrap {
+  position: absolute;
+  top: 8%;
+  right: 8%;
+  width: clamp(42px, 5.5vw, 66px);
+  text-align: center;
+}
+
+.nagel-rna-vial {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 115px;
+  filter: drop-shadow(0 5px 9px #0008);
+}
+
+/* ------------------------------
+   MICRO-INJECTION NEEDLE
+------------------------------ */
+
+.nagel-needle {
+  position: absolute;
+  left: 42%;
+  top: 38%;
+  width: clamp(105px, 13vw, 150px);
+  height: auto;
+  aspect-ratio: 3 / 1;
+  z-index: 6;
+  opacity: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition:
+    opacity .5s ease,
+    filter .25s ease;
+  filter: drop-shadow(0 4px 7px #0009);
+}
+
+.nagel-needle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.nagel-needle.ready {
+  animation: nagelNeedlePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes nagelNeedlePulse {
+  50% {
+    filter:
+      drop-shadow(0 4px 7px #0009)
+      drop-shadow(0 0 7px #8ceaff);
+  }
+}
+
+.nagel-needle.dragging {
+  cursor: grabbing;
+  animation: none;
+  z-index: 10;
+  filter: drop-shadow(0 5px 12px #000b);
+}
+
+.nagel-needle.injected {
+  opacity: .35 !important;
+  cursor: default;
+  animation: none;
+}
+
+/* ------------------------------
+   LAB NOTE — COMPACT
+------------------------------ */
+
+.nagel-lab-note {
+  position: absolute;
+  left: 39%;
+  top: 3%;
+  width: min(230px, 23vw);
+  min-height: 0;
+  padding: 19px 21px 16px;
+  z-index: 4;
+  opacity: 1;
+}
+
+.nagel-lab-note .paper-pin {
+  top: 5px;
+}
+
+.nagel-lab-note .paper-kicker {
+  font-size: 8px;
+  margin-bottom: 6px;
+}
+
+.nagel-lab-note p {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* ------------------------------
+   INCUBATION — COMPACT
+------------------------------ */
+
+.nagel-incubation {
+  position: absolute;
+  left: 37%;
+  bottom: 1%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(245px, 27vw);
+  padding: 10px 12px;
+  border: 1px solid rgba(238, 203, 151, .35);
+  border-radius: 12px;
+  background: rgba(32, 23, 15, .78);
+  box-shadow: 0 7px 20px #0007;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+
+.nagel-incubation.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nagel-incubation-ring {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      #f4c77c var(--incubation-progress, 0%),
+      rgba(255,255,255,.15) 0
+    );
+  position: relative;
+}
+
+.nagel-incubation-ring::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: #302216;
+}
+
+.nagel-incubation-ring span {
+  position: relative;
+  z-index: 1;
+  color: #fff0d2;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.nagel-incubation-copy {
+  min-width: 0;
+  color: #f8e6c9;
+}
+
+#nagelIncubationTitle {
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+#nagelIncubationSubtitle {
+  font-size: 9px;
+  line-height: 1.35;
+  color: #d7c2a4;
+}
+
+/* ------------------------------
+   MEMBRANE INSET — MUCH SMALLER
+------------------------------ */
+
+.nagel-membrane-card {
+  position: absolute;
+  right: 1%;
+  bottom: 0;
+  width: min(270px, 27vw);
+  max-width: 270px;
+  padding: 12px 14px 10px;
+  border-radius: 12px;
+  background: rgba(24, 27, 22, .94);
+  border: 1px solid rgba(232, 205, 157, .45);
+  box-shadow: 0 9px 25px #0009;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.nagel-membrane-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nagel-membrane-heading {
+  color: #f6e3c2;
+  font-size: 10px;
+  line-height: 1.35;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.nagel-membrane-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 95px;
+}
+
+.nagel-membrane-card .nagel-lipid-layer {
+  opacity: .95;
+}
+
+/* ------------------------------
+   INJECTION NEXT BUTTON
+------------------------------ */
+
+#nagelInjectionNextButton {
+  position: absolute;
+  z-index: 8;
+  right: 4%;
+  bottom: 3%;
+  margin: 0;
+}
+
+/* ==================================================
+   NAGEL QUESTION SCENE
+================================================== */
+
+.nagel-question-content {
+  position: absolute;
+  z-index: 2;
+  left: 5%;
+  right: 25%;
+  top: 10%;
+  max-width: 900px;
+}
+
+.nagel-question-content > .eyebrow {
+  margin-bottom: 10px;
+  color: #f0c98e;
+}
+
+.nagel-question-content h1 {
+  max-width: 760px;
+  margin: 0 0 10px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(27px, 3.2vw, 42px);
+  line-height: 1.15;
+  color: #fff0d9;
+  text-shadow: 0 4px 16px #000b;
+}
+
+.nagel-question-subtitle {
+  margin: 0 0 22px;
+  max-width: 700px;
+  color: #ead9c2;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.nagel-question-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 760px;
+}
+
+.nagel-question-options .hypothesis-option {
+  min-height: 58px;
+  padding: 11px 16px;
+  gap: 13px;
+  border-radius: 10px;
+  background: rgba(29, 23, 17, .88);
+  border-color: rgba(238, 207, 165, .42);
+  font-size: clamp(12px, 1.15vw, 15px);
+  line-height: 1.4;
+}
+
+.nagel-question-options .hypothesis-option:hover {
+  border-color: #f0c98e;
+  background: rgba(61, 43, 26, .95);
+}
+
+.nagel-question-options .option-letter {
+  flex-basis: 31px;
+  height: 31px;
+  color: #f5d5a5;
+  border-color: #d7b17d;
+  background: rgba(226, 180, 112, .13);
+}
+
+.nagel-question-options .hypothesis-option.selected-correct {
+  border-color: #75dca8;
+  background: rgba(19, 75, 52, .94);
+}
+
+.nagel-question-options .hypothesis-option.selected-wrong {
+  border-color: #e68d79;
+  background: rgba(105, 39, 31, .9);
+}
+
+.nagel-question-feedback {
+  position: relative;
+  width: min(650px, 100%);
+  margin-top: 14px;
+  padding: 19px 23px 16px;
+}
+
+.nagel-question-feedback .paper-kicker {
+  font-size: 8px;
+  margin-bottom: 7px;
+}
+
+.nagel-question-feedback p {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#nagelQuestionNextButton {
+  position: absolute;
+  z-index: 8;
+  right: 5%;
+  bottom: 4%;
+  margin: 0;
+}
+
+/* ==================================================
+   MOBILE / NARROW SCREENS
+================================================== */
+
+@media (max-width: 760px) {
+
+  #nagelInjectionScene,
+  #nagelQuestionScene {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .nagel-portrait {
+    top: 2%;
+    right: 3%;
+    width: 105px;
+  }
+
+  .nagel-portrait img {
+    height: 105px;
+  }
+
+  .nagel-portrait-name {
+    font-size: 14px;
+  }
+
+  .nagel-portrait-role {
+    font-size: 7px;
+  }
+
+  .nagel-speech {
+    top: 3%;
+    left: 3%;
+    width: calc(100% - 135px);
+    max-height: 23vh;
+    padding: 18px 17px 14px;
+  }
+
+  .nagel-speech p {
+    font-size: 11px;
+  }
+
+  .nagel-injection-stage {
+    top: 29%;
+    left: 3%;
+    right: 3%;
+    bottom: 5%;
+  }
+
+  .nagel-oocyte-wrap {
+    left: 5%;
+    top: 17%;
+    width: clamp(105px, 29vw, 145px);
+  }
+
+  .nagel-object-label {
+    font-size: 8px;
+  }
+
+  .nagel-rna-vial-wrap {
+    top: 4%;
+    right: 5%;
+    width: 42px;
+  }
+
+  .nagel-needle {
+    left: 39%;
+    top: 40%;
+    width: 105px;
+  }
+
+  .nagel-lab-note {
+    left: 38%;
+    top: 2%;
+    width: 38%;
+    padding: 15px 13px 12px;
+  }
+
+  .nagel-lab-note p {
+    font-size: 9px;
+  }
+
+  .nagel-incubation {
+    left: 2%;
+    bottom: 1%;
+    width: 48%;
+    gap: 7px;
+    padding: 7px;
+  }
+
+  .nagel-incubation-ring {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+  }
+
+  #nagelIncubationSubtitle {
+    font-size: 8px;
+  }
+
+  .nagel-membrane-card {
+    right: 1%;
+    bottom: 1%;
+    width: 47%;
+    padding: 8px;
+  }
+
+  .nagel-membrane-heading {
+    font-size: 8px;
+  }
+
+  .nagel-membrane-svg {
+    max-height: 65px;
+  }
+
+  #nagelInjectionNextButton {
+    right: 3%;
+    bottom: 1%;
+  }
+
+  .nagel-question-content {
+    top: 23%;
+    left: 4%;
+    right: 4%;
+    width: auto;
+  }
+
+  .nagel-question-content h1 {
+    font-size: 25px;
+  }
+
+  .nagel-question-subtitle {
+    font-size: 11px;
+    margin-bottom: 14px;
+  }
+
+  .nagel-question-options {
+    gap: 8px;
+  }
+
+  .nagel-question-options .hypothesis-option {
+    min-height: 54px;
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .nagel-question-feedback {
+    padding: 17px 18px 14px;
+  }
+
+  .nagel-question-feedback p {
+    font-size: 11px;
+  }
+
+  #nagelQuestionNextButton {
+    right: 4%;
+    bottom: 2%;
+  }
+}
+
+/* ==================================================
+   NAGEL — REVISED TWO-PHASE EXPERIMENT
+================================================== */
+
+/* Same warm laboratory background in both scenes */
+#nagelInjectionScene,
+#nagelQuestionScene {
+  background:
+    linear-gradient(
+      110deg,
+      rgba(25, 15, 8, .48),
+      rgba(35, 22, 12, .28) 50%,
+      rgba(15, 9, 5, .52)
+    ),
+    url("nagel_lab.png") center center / cover no-repeat !important;
+  overflow: hidden;
+}
+
+#nagelInjectionScene .nagel-scene-shade,
+#nagelQuestionScene .nagel-scene-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 12, 6, .18),
+    transparent 60%,
+    rgba(15, 9, 5, .25)
+  );
+}
+
+/* ------------------------------
+   GEORG NAGEL — RIGHT SIDE
+------------------------------ */
+
+#nagelInjectionScene .nagel-portrait,
+#nagelQuestionScene .nagel-portrait {
+  position: absolute;
+  z-index: 5;
+  top: 3%;
+  right: 4%;
+  left: auto;
+  bottom: auto;
+  width: clamp(135px, 16vw, 190px);
+  text-align: center;
+}
+
+#nagelInjectionScene .nagel-portrait img,
+#nagelQuestionScene .nagel-portrait img {
+  display: block;
+  width: 100%;
+  height: clamp(145px, 23vh, 205px);
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 10px 18px #000b);
+}
+
+#nagelInjectionScene .nagel-portrait-name,
+#nagelQuestionScene .nagel-portrait-name {
+  margin-top: 5px;
+  color: #fff0d6;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  text-shadow: 0 2px 9px #000;
+}
+
+#nagelInjectionScene .nagel-portrait-role,
+#nagelQuestionScene .nagel-portrait-role {
+  margin-top: 3px;
+  color: #e4c9a6;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px #000;
+}
+
+/* ------------------------------
+   FIRST MESSAGE FROM NAGEL
+------------------------------ */
+
+#nagelInjectionScene .nagel-speech {
+  position: absolute;
+  z-index: 6;
+  top: 3%;
+  left: 4%;
+  right: auto;
+  bottom: auto;
+  width: min(510px, 53vw);
+  min-height: 0;
+  max-height: 25vh;
+  overflow: hidden;
+  padding: 27px 32px 22px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+
+#nagelInjectionScene .nagel-speech.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#nagelInjectionScene .nagel-speech .paper-kicker {
+  margin-bottom: 8px;
+  font-size: 9px;
+}
+
+#nagelInjectionScene .nagel-speech p {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(14px, 1.4vw, 18px);
+  line-height: 1.45;
+}
+
+/* ------------------------------
+   INJECTION STAGE
+------------------------------ */
+
+#nagelInjectionScene .nagel-injection-stage {
+  position: absolute;
+  z-index: 2;
+  left: 4%;
+  right: 4%;
+  top: 36%;
+  bottom: 7%;
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
+
+/* Hide the experiment objects until the instruction is finished */
+#nagelInjectionScene .nagel-injection-stage:not(.show-objects) #nagelOocyteWrap,
+#nagelInjectionScene .nagel-injection-stage:not(.show-objects) #nagelNeedle,
+#nagelInjectionScene .nagel-injection-stage:not(.show-objects) #nagelRnaVialWrap {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ------------------------------
+   INSTRUCTION PAPER
+   Directly below Nagel's message
+------------------------------ */
+
+#nagelInjectionScene .nagel-lab-note {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+  width: min(340px, 38vw);
+  min-height: 0;
+  padding: 17px 23px 15px;
+  opacity: 1;
+  transform: none;
+}
+
+#nagelInjectionScene .nagel-lab-note .paper-kicker {
+  margin-bottom: 6px;
+  font-size: 8px;
+}
+
+#nagelInjectionScene .nagel-lab-note p {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* ------------------------------
+   OOCYTE — CENTER LEFT
+------------------------------ */
+
+#nagelInjectionScene #nagelOocyteWrap {
+  position: absolute;
+  z-index: 3;
+  left: 25%;
+  top: 33%;
+  right: auto;
+  bottom: auto;
+  width: clamp(155px, 18vw, 220px);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity .65s ease,
+    transform .65s ease,
+    visibility .65s;
+}
+
+#nagelInjectionScene .nagel-injection-stage.show-objects #nagelOocyteWrap {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#nagelInjectionScene #nagelOocyte {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 231, 185, .9);
+  background:
+    radial-gradient(
+      circle at 34% 28%,
+      #fff0c7 0%,
+      #e7bd7b 27%,
+      #bd8751 61%,
+      #805334 100%
+    );
+  box-shadow:
+    inset -15px -18px 30px rgba(67, 36, 16, .35),
+    inset 9px 9px 22px rgba(255, 245, 208, .48),
+    0 10px 30px #0009,
+    0 0 24px rgba(255, 197, 119, .25);
+}
+
+#nagelInjectionScene .nagel-oocyte-animal {
+  position: absolute;
+  inset: 0 0 48%;
+  border-radius: 50% 50% 0 0;
+  background: radial-gradient(
+    ellipse at 40% 30%,
+    rgba(255, 240, 194, .75),
+    rgba(210, 160, 94, .15) 75%
+  );
+}
+
+#nagelInjectionScene .nagel-oocyte-vegetal {
+  position: absolute;
+  inset: 48% 0 0;
+  border-radius: 0 0 50% 50%;
+  background: radial-gradient(
+    ellipse at 45% 20%,
+    rgba(131, 77, 42, .12),
+    rgba(80, 46, 28, .5)
+  );
+}
+
+#nagelInjectionScene .nagel-oocyte-membrane {
+  position: absolute;
+  inset: 3px;
+  border: 2px solid rgba(255, 247, 213, .6);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#nagelInjectionScene .nagel-object-label {
+  margin-top: 9px;
+  color: #fff0d4;
+  font-size: 11px;
+  font-weight: 700;
+  text-shadow: 0 2px 8px #000;
+}
+
+/* RNA particle */
+#nagelInjectionScene #nagelRnaParticle {
+  position: absolute;
+  left: 12%;
+  top: 48%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #75eaff;
+  box-shadow: 0 0 12px #75eaff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#nagelInjectionScene #nagelRnaParticle.travel {
+  opacity: 1;
+  animation: nagelRnaTravelNew 1.3s ease-in forwards;
+}
+
+@keyframes nagelRnaTravelNew {
+  0% {
+    transform: translate(80px, -20px) scale(.5);
+    opacity: 0;
+  }
+  45% { opacity: 1; }
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ChR2 proteins around the oocyte membrane */
+#nagelInjectionScene .nagel-membrane-proteins {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .8s ease;
+  pointer-events: none;
+}
+
+#nagelInjectionScene .nagel-membrane-proteins.visible {
+  opacity: 1;
+}
+
+#nagelInjectionScene .nagel-channel-protein {
+  position: absolute;
+  width: 9px;
+  height: 20px;
+  border: 1px solid #fff0b5;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #d76b29, #ffd17a, #b85b25);
+  box-shadow: 0 0 8px #ffc66b;
+}
+
+#nagelInjectionScene .nagel-channel-protein:nth-child(1) {
+  top: 12%;
+  left: 48%;
+}
+
+#nagelInjectionScene .nagel-channel-protein:nth-child(2) {
+  top: 30%;
+  right: 9%;
+  transform: rotate(45deg);
+}
+
+#nagelInjectionScene .nagel-channel-protein:nth-child(3) {
+  bottom: 18%;
+  right: 19%;
+  transform: rotate(65deg);
+}
+
+#nagelInjectionScene .nagel-channel-protein:nth-child(4) {
+  bottom: 8%;
+  left: 48%;
+}
+
+#nagelInjectionScene .nagel-channel-protein:nth-child(5) {
+  bottom: 28%;
+  left: 10%;
+  transform: rotate(-45deg);
+}
+
+#nagelInjectionScene .nagel-channel-protein:nth-child(6) {
+  top: 28%;
+  left: 10%;
+  transform: rotate(-55deg);
+}
+
+#nagelInjectionScene #nagelOocyte.expressed {
+  box-shadow:
+    inset -15px -18px 30px rgba(67, 36, 16, .35),
+    0 0 25px rgba(255, 204, 115, .5),
+    0 0 45px rgba(255, 190, 92, .25);
+}
+
+/* ------------------------------
+   NEEDLE — CENTER RIGHT
+------------------------------ */
+
+#nagelInjectionScene #nagelNeedle {
+  position: absolute;
+  z-index: 6;
+  left: 57%;
+  top: 48%;
+  right: auto;
+  bottom: auto;
+  width: clamp(145px, 17vw, 195px);
+  height: auto;
+  aspect-ratio: 3 / 1;
+  opacity: 0;
+  visibility: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transform: translateY(0);
+  transition: opacity .65s ease, filter .25s ease;
+  filter: drop-shadow(0 5px 9px #0009);
+}
+
+#nagelInjectionScene .nagel-injection-stage.show-objects #nagelNeedle {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#nagelInjectionScene #nagelNeedle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#nagelInjectionScene #nagelNeedle.ready {
+  animation: nagelNeedleGlowNew 1.5s ease-in-out infinite;
+}
+
+@keyframes nagelNeedleGlowNew {
+  50% {
+    filter:
+      drop-shadow(0 5px 9px #0009)
+      drop-shadow(0 0 8px #8ceaff);
+  }
+}
+
+#nagelInjectionScene #nagelNeedle.dragging {
+  cursor: grabbing;
+  animation: none;
+  z-index: 10;
+}
+
+#nagelInjectionScene #nagelNeedle.injected {
+  opacity: .25;
+  animation: none;
+  cursor: default;
+}
+
+/* RNA vial is not needed in this interaction */
+#nagelInjectionScene #nagelRnaVialWrap {
+  display: none !important;
+}
+
+/* ------------------------------
+   INJECTION NEXT BUTTON
+------------------------------ */
+
+#nagelInjectionScene #nagelInjectionNextButton {
+  position: absolute;
+  z-index: 10;
+  right: 5%;
+  bottom: 4%;
+  margin: 0;
+}
+
+/* ------------------------------
+   INCUBATION CARD
+------------------------------ */
+
+#nagelInjectionScene .nagel-incubation {
+  position: absolute;
+  z-index: 5;
+  left: 4%;
+  bottom: 2%;
+  right: auto;
+  top: auto;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: min(310px, 30vw);
+  padding: 12px 15px;
+  border: 1px solid rgba(238, 203, 151, .4);
+  border-radius: 12px;
+  background: rgba(32, 23, 15, .9);
+  box-shadow: 0 8px 22px #0008;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity .6s ease, transform .6s ease, visibility .6s;
+}
+
+#nagelInjectionScene .nagel-incubation.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#nagelInjectionScene .nagel-incubation-ring {
+  position: relative;
+  flex: 0 0 55px;
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(
+    #f4c77c var(--incubation-progress, 0%),
+    rgba(255,255,255,.15) 0
+  );
+}
+
+#nagelInjectionScene .nagel-incubation-ring::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: #302216;
+}
+
+#nagelInjectionScene .nagel-incubation-ring span {
+  position: relative;
+  z-index: 1;
+  color: #fff0d2;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+#nagelInjectionScene .nagel-incubation-copy {
+  min-width: 0;
+  color: #f8e6c9;
+}
+
+#nagelInjectionScene #nagelIncubationTitle {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+#nagelInjectionScene #nagelIncubationSubtitle {
+  color: #d7c2a4;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+/* ------------------------------
+   SECOND PHASE
+   Hide injection objects and enlarge
+   the membrane illustration.
+------------------------------ */
+
+#nagelInjectionScene .nagel-injection-stage.expression-phase #nagelOocyteWrap,
+#nagelInjectionScene .nagel-injection-stage.expression-phase #nagelNeedle,
+#nagelInjectionScene .nagel-injection-stage.expression-phase #nagelRnaVialWrap {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+#nagelInjectionScene .nagel-injection-stage.expression-phase #nagelMembraneCard {
+  position: absolute;
+  z-index: 4;
+  display: block;
+  left: 50%;
+  top: 12%;
+  right: auto;
+  bottom: auto;
+  width: min(650px, 62vw);
+  max-width: 650px;
+  padding: 25px 30px 22px;
+  border: 1px solid rgba(238, 211, 172, .65);
+  border-radius: 15px;
+  background: rgba(28, 27, 21, .94);
+  box-shadow: 0 15px 40px #000b;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+#nagelInjectionScene .nagel-injection-stage.expression-phase #nagelMembraneCard.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#nagelInjectionScene .nagel-membrane-heading {
+  margin-bottom: 12px;
+  color: #ffe4b9;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(17px, 1.8vw, 22px);
+  line-height: 1.35;
+  text-align: center;
+}
+
+#nagelInjectionScene .nagel-membrane-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+}
+
+/* Nagel's large confirmation message */
+#nagelInjectionScene .nagel-speech.expression-speech {
+  top: 3%;
+  left: 4%;
+  right: auto;
+  width: min(570px, 58vw);
+  max-height: none;
+  min-height: 0;
+  padding: 29px 38px 28px;
+  z-index: 7;
+}
+
+#nagelInjectionScene .nagel-speech.expression-speech p {
+  font-size: clamp(21px, 2.5vw, 32px);
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+/* Keep incubation information visible in phase two */
+#nagelInjectionScene .nagel-injection-stage.expression-phase .nagel-incubation {
+  left: 4%;
+  bottom: 1%;
+}
+
+/* ------------------------------
+   QUESTION SCENE
+------------------------------ */
+
+#nagelQuestionScene .nagel-question-content {
+  position: absolute;
+  z-index: 2;
+  left: 5%;
+  right: 25%;
+  top: 10%;
+  max-width: 850px;
+}
+
+#nagelQuestionScene .nagel-question-content h1 {
+  color: #fff0d9;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.15;
+  text-shadow: 0 4px 16px #000b;
+}
+
+#nagelQuestionScene .nagel-question-subtitle {
+  color: #ead9c2;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#nagelQuestionScene .nagel-question-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 760px;
+}
+
+#nagelQuestionScene .nagel-question-options .hypothesis-option {
+  min-height: 58px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: rgba(29, 23, 17, .9);
+  border-color: rgba(238, 207, 165, .45);
+  font-size: clamp(12px, 1.15vw, 15px);
+}
+
+#nagelQuestionScene .nagel-question-feedback {
+  position: relative;
+  width: min(650px, 100%);
+  margin-top: 14px;
+  padding: 19px 23px 16px;
+}
+
+#nagelQuestionScene .nagel-question-feedback p {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#nagelQuestionScene #nagelQuestionNextButton {
+  position: absolute;
+  z-index: 8;
+  right: 5%;
+  bottom: 4%;
+  margin: 0;
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 760px) {
+
+  #nagelInjectionScene,
+  #nagelQuestionScene {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  #nagelInjectionScene .nagel-portrait,
+  #nagelQuestionScene .nagel-portrait {
+    top: 2%;
+    right: 3%;
+    width: 105px;
+  }
+
+  #nagelInjectionScene .nagel-portrait img,
+  #nagelQuestionScene .nagel-portrait img {
+    height: 105px;
+  }
+
+  #nagelInjectionScene .nagel-portrait-name,
+  #nagelQuestionScene .nagel-portrait-name {
+    font-size: 14px;
+  }
+
+  #nagelInjectionScene .nagel-speech {
+    top: 3%;
+    left: 3%;
+    width: calc(100% - 130px);
+    max-height: 25vh;
+    padding: 18px 17px 15px;
+  }
+
+  #nagelInjectionScene .nagel-speech p {
+    font-size: 11px;
+  }
+
+  #nagelInjectionScene .nagel-injection-stage {
+    top: 37%;
+    left: 3%;
+    right: 3%;
+    bottom: 5%;
+  }
+
+  #nagelInjectionScene .nagel-lab-note {
+    top: 0;
+    left: 0;
+    width: min(290px, 72vw);
+    padding: 14px 16px 12px;
+  }
+
+  #nagelInjectionScene .nagel-lab-note p {
+    font-size: 10px;
+  }
+
+  #nagelInjectionScene #nagelOocyteWrap {
+    left: 8%;
+    top: 39%;
+    width: clamp(115px, 30vw, 155px);
+  }
+
+  #nagelInjectionScene .nagel-object-label {
+    font-size: 9px;
+  }
+
+  #nagelInjectionScene #nagelNeedle {
+    left: 55%;
+    top: 52%;
+    width: clamp(110px, 30vw, 150px);
+  }
+
+  #nagelInjectionScene .nagel-incubation {
+    left: 2%;
+    bottom: 1%;
+    width: 65%;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  #nagelInjectionScene .nagel-incubation-ring {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+  }
+
+  #nagelInjectionScene #nagelIncubationSubtitle {
+    font-size: 8px;
+  }
+
+  #nagelInjectionScene .nagel-injection-stage.expression-phase #nagelMembraneCard {
+    top: 25%;
+    width: 94%;
+    padding: 14px;
+  }
+
+  #nagelInjectionScene .nagel-membrane-heading {
+    font-size: 14px;
+  }
+
+  #nagelInjectionScene .nagel-membrane-svg {
+    max-height: 150px;
+  }
+
+  #nagelInjectionScene .nagel-speech.expression-speech {
+    top: 3%;
+    left: 3%;
+    width: calc(100% - 130px);
+    padding: 17px;
+  }
+
+  #nagelInjectionScene .nagel-speech.expression-speech p {
+    font-size: 18px;
+  }
+
+  #nagelInjectionScene #nagelInjectionNextButton {
+    right: 3%;
+    bottom: 2%;
+  }
+
+  #nagelQuestionScene .nagel-question-content {
+    top: 23%;
+    left: 4%;
+    right: 4%;
+  }
+
+  #nagelQuestionScene .nagel-question-content h1 {
+    font-size: 25px;
+  }
+
+  #nagelQuestionScene .nagel-question-subtitle {
+    font-size: 11px;
+    margin-bottom: 14px;
+  }
+
+  #nagelQuestionScene .nagel-question-options {
+    gap: 8px;
+  }
+
+  #nagelQuestionScene .nagel-question-options .hypothesis-option {
+    min-height: 54px;
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  #nagelQuestionScene #nagelQuestionNextButton {
+    right: 4%;
+    bottom: 2%;
+  }
+}
+#nagelLabNote {
+  font-size: 20px !important;
+  line-height: 1.6 !important;
+  padding: 18px 22px !important;
+  min-width: 280px;
+  max-width: 340px;
+}
+
+#nagelLabNote p,
+#nagelLabNote .nagel-lab-note-text {
+  font-size: 20px !important;
+  line-height: 1.6 !important;
+}
+#nagelInjectionNextButton {
+  position: absolute !important;
+  right: 4% !important;
+  bottom: 4% !important;
+  z-index: 100 !important;
+  min-width: 150px;
+  padding: 14px 28px !important;
+  font-size: 16px !important;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#nagelInjectionNextButton:not(.hidden) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+#nagelIncubation {
+  display: none !important;
+}
+
+/* Nagel question — answer states */
+
+#nagelQuestionOptions .hypothesis-option.selected-wrong {
+  background: rgba(220, 65, 65, 0.18);
+  border-color: #e45b5b;
+  color: #ff7777;
+  box-shadow: 0 0 16px rgba(228, 91, 91, 0.2);
+}
+
+#nagelQuestionOptions .hypothesis-option.selected-correct {
+  background: rgba(65, 170, 105, 0.2);
+  border-color: #55c982;
+  color: #8ce5a9;
+  box-shadow: 0 0 18px rgba(85, 201, 130, 0.25);
+}
+
+#nagelQuestionOptions .hypothesis-option.selected-correct .option-letter {
+  background: #55c982;
+  color: #062719;
+}
+
+#nagelQuestionOptions .hypothesis-option.selected-wrong .option-letter {
+  background: #e45b5b;
+  color: #fff;
+}
+
+/* NAGEL QUESTION — FEEDBACK PAPER */
+
+#nagelQuestionFeedback:not(.hidden) {
+  display: block !important;
+  position: relative;
+  z-index: 20;
+  width: min(520px, 90%);
+  min-height: 65px;
+  margin: 20px auto 10px;
+  padding: 25px 30px 20px;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-align: center;
+}
+
+#nagelQuestionFeedback p {
+  display: block;
+  margin: 0;
+  color: #49351f;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.5;
+  text-align: center;
+}
+
+#nagelQuestionFeedback .paper-kicker {
+  display: none;
+}
+
+/* NEXT BUTTON */
+
+#nagelQuestionNextButton:not(.hidden) {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 30;
+}
+
+/* FORCE NEXT BUTTON TO THE BOTTOM-RIGHT OF NAGEL QUESTION */
+
+#nagelQuestionNextButton {
+  position: absolute !important;
+  right: clamp(20px, 4vw, 55px) !important;
+  bottom: 25px !important;
+  z-index: 1000 !important;
+  margin: 0 !important;
+  min-width: 115px;
+  justify-content: center;
+  align-items: center;
+}
+
+#nagelQuestionNextButton:not(.hidden) {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+@media (max-width: 760px) {
+  #nagelQuestionNextButton {
+    right: 18px !important;
+    bottom: 18px !important;
+  }
+}
+#nagelQuestionFeedback p {
+  font-size: clamp(18px, 1.8vw, 22px) !important;
+  line-height: 1.5;
+}
+
+/* ==================================================
+   NAGEL — ELECTROPHYSIOLOGY SCENE
+================================================== */
+
+.nagel-electrophys-scene {
+  overflow-y: auto;
+  padding: 18px 3vw 22px;
+
+  background:
+    linear-gradient(
+      115deg,
+      rgba(25, 14, 8, .68),
+      rgba(22, 14, 9, .45) 50%,
+      rgba(8, 8, 10, .68)
+    ),
+    url("nagel_lab.png") center / cover no-repeat;
+}
+
+.electrophys-heading {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  margin: 3px auto 15px;
+  padding-right: 120px;
+  text-align: center;
+}
+
+.electrophys-heading h1 {
+  margin: 7px 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(23px, 2.7vw, 34px);
+  color: #fff3df;
+  text-shadow: 0 4px 18px #000b;
+}
+
+.electrophys-heading p {
+  margin: 0;
+  color: #e2d3bf;
+  font-size: clamp(12px, 1.15vw, 15px);
+}
+
+
+/* Nagel portrait */
+
+.electrophys-portrait {
+  position: absolute;
+  top: 13px;
+  right: 3.5%;
+  width: clamp(82px, 8vw, 108px);
+  z-index: 5;
+  text-align: center;
+}
+
+.electrophys-portrait img {
+  display: block;
+  width: 100%;
+  height: clamp(78px, 10vh, 94px);
+  object-fit: cover;
+  object-position: center 25%;
+  border: 2px solid #e6c49a99;
+  border-radius: 9px;
+  box-shadow: 0 7px 22px #000a;
+}
+
+.electrophys-portrait-name {
+  margin-top: 4px;
+  color: #fff0d9;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 700;
+}
+
+.electrophys-portrait-role {
+  color: #e1c7a6;
+  font-size: 8px;
+  line-height: 1.35;
+}
+
+
+/* Main two-column layout */
+
+.electrophys-layout {
+  position: relative;
+  z-index: 2;
+
+  width: min(1260px, 100%);
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(300px, .82fr);
+  align-items: center;
+  gap: clamp(14px, 2vw, 25px);
+}
+
+
+/* Schematic card */
+
+.electrophys-setup-card {
+  min-width: 0;
+  padding: 13px 15px 11px;
+
+  border: 1px solid #e7c99a55;
+  border-radius: 16px;
+
+  background: rgba(31, 22, 16, .78);
+  box-shadow: 0 12px 35px #0008, inset 0 1px #fff2;
+  backdrop-filter: blur(7px);
+}
+
+.electrophys-card-kicker {
+  margin-bottom: 4px;
+  color: #e9c99d;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.electrophys-drawing {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.electrophys-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 49vh;
+  overflow: visible;
+}
+
+
+/* Blue light button */
+
+.electrophys-light-button {
+  position: absolute;
+  top: 2.5%;
+  right: 25%;
+  transform: translateX(50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 9px 13px;
+
+  border: 1px solid #b9efff;
+  border-radius: 999px;
+
+  color: #09243a;
+  background: linear-gradient(110deg, #d0f9ff, #55cfff);
+
+  font-size: clamp(8px, .85vw, 11px);
+  font-weight: 800;
+  letter-spacing: .7px;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  box-shadow: 0 0 18px #49cfff66, 0 5px 15px #0008;
+  transition: .25s;
+}
+
+.electrophys-light-button:hover {
+  transform: translateX(50%) translateY(-2px);
+  box-shadow: 0 0 28px #49cfffff, 0 7px 18px #0009;
+}
+
+.electrophys-light-button:disabled {
+  color: #b6eaff;
+  border-color: #69cfff;
+  background: #123954;
+  cursor: default;
+  box-shadow: 0 0 18px #49cfff55;
+}
+
+.electrophys-light-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #168fc9;
+  box-shadow: 0 0 8px #168fc9;
+}
+
+.electrophys-light-button:disabled .electrophys-light-dot {
+  background: #8beaff;
+  box-shadow: 0 0 10px #8beaff;
+}
+
+.electrophys-setup-caption {
+  margin-top: 4px;
+  color: #d7c6ae;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+
+/* Light and ion animation */
+
+.electrophys-light-beam,
+.electrophys-light-ray {
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+#nagelElectrophysScene.illuminated .electrophys-light-beam,
+#nagelElectrophysScene.illuminated .electrophys-light-ray {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px #61dfff);
+}
+
+.electrophys-ions {
+  opacity: 0;
+}
+
+#nagelElectrophysScene.illuminated .electrophys-ions {
+  opacity: 1;
+}
+
+.electrophys-ion {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: electrophysIonEntry 1s ease-in infinite;
+}
+
+.ion-two {
+  animation-delay: .22s;
+}
+
+.ion-three {
+  animation-delay: .44s;
+}
+
+@keyframes electrophysIonEntry {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(17px);
+    opacity: 0;
+  }
+}
+
+
+/* Right-side recording */
+
+.electrophys-results {
+  min-width: 0;
+  padding-top: 75px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.electrophys-waiting {
+  min-height: 210px;
+  padding: 28px 18px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  border: 1px dashed #e2c49b77;
+  border-radius: 14px;
+  background: rgba(25, 19, 15, .55);
+}
+
+.electrophys-waiting-icon {
+  margin-bottom: 9px;
+  color: #9deaff;
+  font-size: 43px;
+  text-shadow: 0 0 20px #49cfff;
+}
+
+.electrophys-waiting p {
+  color: #e2d1bd;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+/* Original article figure */
+
+.electrophys-photocurrent-card {
+  margin: 0;
+  padding: 13px;
+
+  color: #3b2b1d;
+  background: #f7ecd5;
+
+  border: 1px solid #fff0cf;
+  border-radius: 8px;
+
+  box-shadow: 0 13px 32px #0009;
+  animation: electrophysFigureIn .65s ease both;
+}
+
+.electrophys-figure-kicker {
+  margin-bottom: 8px;
+  color: #795b39;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.electrophys-photocurrent-card img {
+  display: block;
+  width: 100%;
+  max-height: 225px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.electrophys-photocurrent-card figcaption {
+  margin-top: 8px;
+  color: #493725;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.electrophys-source {
+  margin-top: 7px;
+  color: #81684c;
+  text-align: center;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+@keyframes electrophysFigureIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* Nagel's feedback parchment */
+
+.electrophys-feedback {
+  padding: 25px 27px 19px;
+  text-align: center;
+  animation: electrophysFigureIn .6s ease both;
+}
+
+.electrophys-feedback p {
+  margin: 0;
+  color: #49351f;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(15px, 1.4vw, 19px);
+  line-height: 1.5;
+}
+
+.electrophys-feedback .paper-kicker {
+  margin-bottom: 8px;
+  color: #785736;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+  .nagel-electrophys-scene {
+    overflow-y: auto;
+    padding: 18px 16px 30px;
+  }
+
+  .electrophys-heading {
+    text-align: left;
+    padding-right: 100px;
+    margin-top: 5px;
+  }
+
+  .electrophys-layout {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .electrophys-svg {
+    max-height: 390px;
+  }
+
+  .electrophys-results {
+    padding-top: 0;
+  }
+
+  .electrophys-photocurrent-card img {
+    max-height: 280px;
+  }
+
+  .electrophys-portrait {
+    right: 15px;
+    top: 12px;
+    width: 76px;
+  }
+
+  .electrophys-portrait img {
+    height: 69px;
+  }
+}
+
+@media (max-width: 520px) {
+
+  .electrophys-heading h1 {
+    font-size: 22px;
+  }
+
+  .electrophys-heading p {
+    font-size: 11px;
+  }
+
+  .electrophys-card-kicker {
+    font-size: 8px;
+  }
+
+  .electrophys-setup-card {
+    padding: 8px;
+  }
+
+  .electrophys-svg {
+    max-height: 310px;
+  }
+
+  .electrophys-light-button {
+    padding: 6px 8px;
+    font-size: 7px;
+  }
+
+  .electrophys-setup-caption {
+    font-size: 9px;
+  }
+}
+/* =========================================
+   /* =========================================
+   /* =========================================
+   MISSION 02 — KARL DEISSEROTH
+========================================= */
+
+/* Both Karl scenes share the same laboratory background.
+   They use the normal .scene rules (hidden until .active). */
+
+.karl-mission-scene,
+.karl-neuron-scene {
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(5, 20, 43, 0.35), rgba(5, 20, 43, 0.55)),
+    url("karl_lab.jpg") center center / cover no-repeat;
+}
+
+.karl-mission-scene.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.karl-mission-content {
+  width: min(90%, 900px);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  padding: clamp(30px, 9vh, 90px) 20px 60px;
+  text-align: center;
+}
+
+.karl-mission-portrait {
+  width: min(260px, 60vw);
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.karl-mission-dialogue {
+  max-width: 780px;
+  margin-top: 25px;
+  padding: 20px 28px;
+  color: #ffffff;
+  font-size: clamp(22px, 2.8vw, 32px);
+  font-weight: 800;
+  line-height: 1.5;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+  background: rgba(5, 20, 43, 0.65);
+  border-radius: 14px;
+}
+
+/* NEXT — bottom right */
+
+.karl-mission-next {
+  position: absolute;
+  right: clamp(18px, 4vw, 55px);
+  bottom: clamp(16px, 4vh, 38px);
+  z-index: 5;
+  margin: 0;
+  padding: 13px 30px;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .karl-mission-content {
+    padding-top: 30px;
+  }
+
+  .karl-mission-dialogue {
+    padding: 16px;
+  }
+}
+
+
+/* =========================================
+   MISSION 02 — NEURON + ChR2 ANIMATION
+========================================= */
+
+.karl-neuron-scene.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Top row: Karl + his parchment message */
+
+.karl-neuron-top {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: clamp(120px, 19vh, 160px);
+  padding: 14px 4vw 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  position: relative;
+  z-index: 3;
+}
+
+.karl-neuron-portrait {
+  flex: 0 0 auto;
+  width: 104px;
+  text-align: center;
+}
+
+.karl-neuron-portrait img {
+  display: block;
+  width: 104px;
+  height: 104px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.karl-neuron-portrait-name {
+  margin-top: 6px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-shadow: 0 2px 10px #000;
+}
+
+.karl-neuron-paper {
+  width: min(640px, calc(100vw - 190px));
+  padding: 22px 32px 18px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .5s ease, transform .5s ease;
+  pointer-events: none;
+}
+
+.karl-neuron-paper.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.karl-neuron-paper .paper-kicker {
+  margin-bottom: 8px;
+}
+
+.karl-neuron-paper p {
+  margin: 0;
+  min-height: 2.9em;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(16px, 1.7vw, 21px);
+  line-height: 1.45;
+}
+
+/* Stage: the SVG always fits the remaining space, centred */
+
+.karl-neuron-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  padding-bottom: 10px;
+}
+
+#knSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#knSvg text {
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+/* ---------- generic fade helper ---------- */
+
+.kn-fade {
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+
+.kn-fade.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- world (slides left to make room for the recording rig) ---------- */
+
+#knWorld {
+  transform: translate(0px, -34px);
+  transition: transform 1.6s cubic-bezier(.65, 0, .25, 1);
+}
+
+#knWorld.shifted {
+  transform: translate(-180px, 0px);
+}
+
+/* ---------- neuron ---------- */
+
+#knNeuron {
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+#knNeuron.show {
+  opacity: 1;
+}
+
+#knGlow {
+  animation: knBreath 4.5s ease-in-out infinite;
+}
+
+@keyframes knBreath {
+  0%, 100% { opacity: .4; }
+  50%      { opacity: .75; }
+}
+
+.kn-soma-outline.pulse {
+  animation: knSomaPulse 1.3s ease-out;
+}
+
+@keyframes knSomaPulse {
+  0%   { stroke: #e7d4ff; stroke-width: 3; }
+  35%  { stroke: #bff2ff; stroke-width: 8; }
+  100% { stroke: #e7d4ff; stroke-width: 3; }
+}
+
+.kn-soma-flash {
+  opacity: 0;
+  transition: opacity .2s ease;
+  pointer-events: none;
+}
+
+#knSvg.firing .kn-soma-flash {
+  opacity: .42;
+}
+
+#knSvg.firing .kn-soma-outline {
+  stroke: #a6f4ff;
+  stroke-width: 5;
+}
+
+/* ---------- virus ---------- */
+
+#knVirus {
+  opacity: 0;
+  transform: translate(810px, 92px);
+}
+
+.kn-virus-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: knVirusFloat 3s ease-in-out infinite alternate;
+}
+
+@keyframes knVirusFloat {
+  from { transform: rotate(-9deg); }
+  to   { transform: rotate(9deg); }
+}
+
+#knVirusCaption {
+  transition: opacity .6s ease;
+}
+
+.kn-ripple {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.kn-ripple.go {
+  animation: knRipple 1.2s ease-out 2;
+}
+
+@keyframes knRipple {
+  0%   { opacity: .95; transform: scale(.4); }
+  100% { opacity: 0;   transform: scale(3.2); }
+}
+
+/* ---------- ChR2 channels ---------- */
+
+.kn-soma-channel {
+  opacity: 0;
+  transition: opacity .9s ease;
+}
+
+.kn-soma-channel.show {
+  opacity: 1;
+}
+
+.kn-pore {
+  fill: #7a4120;
+  transition: fill .4s ease;
+}
+
+#knSvg.light-on .kn-pore {
+  fill: #8ff3ff;
+}
+
+/* ---------- blue light ---------- */
+
+.kn-beam {
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+
+#knSvg.light-on .kn-beam {
+  opacity: 1;
+  animation: knBeam 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes knBeam {
+  from { opacity: .7; }
+  to   { opacity: 1; }
+}
+
+.kn-lamp-glass {
+  fill: #3b5d73;
+  transition: fill .3s ease;
+}
+
+.kn-lamp-glow {
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+#knSvg.light-on .kn-lamp-glass { fill: #c4f8ff; }
+#knSvg.light-on .kn-lamp-glow  { opacity: .9; }
+
+.kn-ion {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#knSvg.light-on .kn-ion {
+  animation: knIonFlow 1.15s linear infinite;
+}
+
+@keyframes knIonFlow {
+  0%   { opacity: 0; transform: translateY(0); }
+  12%  { opacity: 1; }
+  78%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(112px); }
+}
+
+/* ---------- switch ---------- */
+
+#knSwitch {
+  cursor: pointer;
+  outline: none;
+}
+
+#knSvg:not(.switch-ready) #knSwitch,
+#knSvg.light-on #knSwitch {
+  pointer-events: none;
+  cursor: default;
+}
+
+.kn-toggle-track {
+  fill: #17384f;
+  transition: fill .3s ease;
+}
+
+.kn-toggle-knob {
+  transition: transform .35s cubic-bezier(.3, 1.2, .4, 1);
+}
+
+#knSvg.light-on .kn-toggle-track { fill: #1f9ad8; }
+#knSvg.light-on .kn-toggle-knob  { transform: translateX(34px); }
+
+#knSwitch:focus-visible .kn-toggle-track {
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+
+.kn-toggle-hint {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#knSvg.switch-ready:not(.light-on) .kn-toggle-hint {
+  opacity: 1;
+  animation: knHint 1.3s ease-in-out infinite;
+}
+
+@keyframes knHint {
+  0%, 100% { stroke-opacity: .35; transform: scale(1); }
+  50%      { stroke-opacity: 1;   transform: scale(1.07); }
+}
+
+.kn-switch-hint-text {
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+#knSvg.switch-ready:not(.light-on) .kn-switch-hint-text {
+  opacity: 1;
+}
+
+/* ---------- oscilloscope ---------- */
+
+#knPen {
+  opacity: 0;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 760px) {
+
+  .karl-neuron-scene {
+    inset: 60px 0 0;
+  }
+
+  .karl-neuron-top {
+    gap: 12px;
+    padding: 10px 3vw 0;
+  }
+
+  .karl-neuron-portrait {
+    width: 64px;
+  }
+
+  .karl-neuron-portrait img {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+  }
+
+  .karl-neuron-portrait-name {
+    font-size: 11px;
+  }
+
+  .karl-neuron-paper {
+    width: calc(100vw - 104px);
+    padding: 20px 18px 14px;
+  }
+
+  .karl-neuron-paper p {
+    font-size: 14px;
+  }
+}
+/* MISSION 02 ADDITIONS */
+.karl-affiliation{margin-top:12px;color:#f3e6d0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(14px,1.4vw,18px);font-weight:700;line-height:1.5;text-align:center;text-shadow:0 2px 10px #000}
+.karl-opto-note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,88%);padding:22px 30px;text-align:center;background:rgba(5,20,43,.72);border:1px solid rgba(160,230,255,.35);border-radius:14px;color:#fff;font-size:clamp(20px,2.6vw,30px);font-weight:800;line-height:1.45;text-shadow:0 2px 12px rgba(0,0,0,.8);opacity:0;transition:opacity 1.2s ease;pointer-events:none;z-index:6}
+.karl-opto-note.show{opacity:1}
+.karl-opto-note .opto-word{color:#ff2a2a;font-weight:800;text-shadow:0 0 14px rgba(255,40,40,.6)}
+.karl-neuron-scene .karl-mission-next{z-index:7}
+.karl-invivo-scene{overflow:hidden;background:linear-gradient(rgba(5,20,43,.35),rgba(5,20,43,.55)),url("karl_lab.jpg") center center / cover no-repeat}
+.karl-invivo-scene.active{display:block}
+.invivo-portrait{position:absolute;top:14px;right:3.5%;width:120px;text-align:center;z-index:5}
+.invivo-portrait img{display:block;width:120px;height:120px;object-fit:cover;object-position:center top;border-radius:14px;border:2px solid rgba(255,255,255,.75);box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.invivo-portrait-name{margin-top:6px;font-family:"Playfair Display",Georgia,serif;font-size:15px;font-weight:700;text-shadow:0 2px 10px #000}
+.invivo-title{position:absolute;top:18px;left:0;right:0;text-align:center;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(34px,4vw,52px);color:#fff;text-shadow:0 4px 18px #000b;z-index:3}
+.invivo-paper{position:absolute;top:96px;left:50%;transform:translateX(-50%);width:min(640px,70vw);padding:20px 28px 18px;text-align:center;z-index:4;opacity:0;transition:opacity .6s ease}
+.invivo-paper.show{opacity:1}
+.invivo-paper p{min-height:2.9em;margin:0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(16px,1.7vw,21px);line-height:1.45;color:var(--ink)}
+.invivo-stage{position:absolute;left:50%;top:238px;transform:translateX(-50%);width:min(440px,64vw);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transition:opacity .8s ease;z-index:2}
+.invivo-stage.show{opacity:1}
+.invivo-svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 12px 30px #0008)}
+.invivo-caption{min-height:1.4em;color:#f0dfc4;font-size:13px;letter-spacing:.03em;text-align:center;text-shadow:0 2px 8px #000}
+.invivo-light-button{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:1px solid #b9efff;border-radius:999px;background:linear-gradient(110deg,#d0f9ff,#55cfff);color:#09243a;font-size:11px;font-weight:800;letter-spacing:1.2px;cursor:pointer;box-shadow:0 0 18px #49cfff66,0 5px 15px #0008;transition:.25s}
+.invivo-light-button:disabled{background:#123954;color:#5f7d92;border-color:#2c4e66;box-shadow:none;cursor:default}
+.invivo-light-dot{width:8px;height:8px;border-radius:50%;background:#168fc9;box-shadow:0 0 8px #168fc9}
+.invivo-light-button:disabled .invivo-light-dot{background:#33526a;box-shadow:none}
+#ivSyringe{transform:translate(318px,60px);opacity:0;transition:transform 1.4s ease,opacity .6s ease}
+#ivFiber{transform:translateY(-120px);opacity:0;transition:transform 1.6s ease,opacity .6s ease}
+.iv-glow{opacity:0;transition:opacity .6s ease}
+#invivoSvg.light-on .iv-glow{opacity:1}
+.iv-cloud{opacity:0;transition:opacity 1s ease}
+.iv-cloud.show{opacity:.45}
+.iv-drop{opacity:0}
+#invivoSvg.injecting .iv-drop{animation:ivDrop 1.1s ease-in infinite}
+@keyframes ivDrop{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(26px)}}
+#invivoWhiskers{transform-box:view-box;transform-origin:64px 170px}
+#invivoSvg.twitch #invivoWhiskers{animation:ivWhisk .32s ease-in-out 6 alternate}
+@keyframes ivWhisk{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.invivo-ap{position:absolute;right:3.5%;bottom:5%;width:min(280px,24vw);padding:14px 18px 12px;border:1px solid #9edcf566;border-radius:14px;background:linear-gradient(145deg,#09213ce8,#07172de8);box-shadow:0 18px 45px #0008;color:#d5e9f7;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease;pointer-events:none;z-index:4}
+.invivo-ap.show{opacity:1;transform:translateY(0)}
+.invivo-ap-kicker{color:#8ce7ff;font-size:10px;letter-spacing:2px;font-weight:800;margin-bottom:6px}
+.invivo-ap-svg{width:100%;height:auto;display:block}
+.iv-ap-trace{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
+.invivo-ap.show .iv-ap-trace{stroke-dashoffset:0}
+.invivo-ap-caption{margin-top:4px;font-size:11px;line-height:1.4;color:#a8c4dc}
+@media (max-width:760px){.invivo-portrait{width:90px}.invivo-portrait img{width:90px;height:90px}.invivo-title{top:14px;font-size:30px}.invivo-paper{top:76px;width:88vw;padding:14px 16px}.invivo-paper p{font-size:15px}.invivo-stage{top:250px;width:86vw}.invivo-ap{width:44vw;left:3%;right:auto;bottom:2%;padding:10px}}
+
+
+/* MISSION 02 — final scene visual refinement (only requested layout changes) */
+.invivo-stage {
+  top: 258px;
+  width: min(500px, 54vw);
+}
+.invivo-skull-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 490px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 28px rgba(0,0,0,.45));
+}
+/* Keep the existing SVG interaction targets active for the scene script,
+   while presenting the clearer anatomical schematic as the main illustration. */
+.invivo-stage > .invivo-svg {
+  display: none;
+}
+.invivo-ap {
+  top: 52%;
+  bottom: auto;
+  transform: translateY(calc(-50% + 10px));
+}
+.invivo-ap.show {
+  transform: translateY(-50%);
+}
+@media (max-width: 760px) {
+  .invivo-stage {
+    top: 250px;
+    width: min(86vw, 470px);
+  }
+  .invivo-skull-image {
+    max-height: 390px;
+  }
+  .invivo-ap {
+    top: auto;
+    bottom: 2%;
+    left: 3%;
+    right: auto;
+    width: 44vw;
+    transform: translateY(10px);
+  }
+  .invivo-ap.show {
+    transform: translateY(0);
+  }
+}
+
+/* MISSION 02 — restore animated injection/fiber illustration and balance skull size */
+.invivo-stage {
+  top: 238px;
+  width: min(470px, 50vw);
+  gap: 6px;
+}
+.invivo-skull-image {
+  width: min(260px, 27vw);
+  max-height: 260px;
+  height: auto;
+  object-fit: contain;
+}
+.invivo-stage > .invivo-svg {
+  display: block;
+  width: min(390px, 42vw);
+  max-height: 246px;
+  height: auto;
+  overflow: visible;
+}
+.invivo-ap {
+  top: 52%;
+  bottom: auto;
+  transform: translateY(calc(-50% + 10px));
+}
+.invivo-ap.show {
+  transform: translateY(-50%);
+}
+@media (max-width: 760px) {
+  .invivo-stage {
+    top: 230px;
+    width: 94vw;
+    gap: 4px;
+  }
+  .invivo-skull-image {
+    width: min(210px, 48vw);
+    max-height: 210px;
+  }
+  .invivo-stage > .invivo-svg {
+    width: min(340px, 78vw);
+    max-height: 214px;
+  }
+  .invivo-ap {
+    top: auto;
+    bottom: 2%;
+    left: 3%;
+    right: auto;
+    width: 44vw;
+    transform: translateY(10px);
+  }
+  .invivo-ap.show {
+    transform: translateY(0);
+  }
+}
+
+
+/* MISSION 02 — animate the injection and optical fiber directly over the new skull illustration */
+.invivo-stage { position: absolute; left: 50%; top: 238px; transform: translateX(-50%); width: min(470px, 50vw); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.invivo-skull-image { display: block; position: relative; z-index: 1; width: min(330px, 34vw); max-height: 330px; height: auto; object-fit: contain; }
+.invivo-stage > .invivo-svg { position: absolute; z-index: 3; left: 50%; top: 0; transform: translateX(-50%); width: min(330px, 34vw); height: auto; aspect-ratio: 1 / 1; overflow: visible; pointer-events: none; }
+#ivSyringe { opacity: 0; transform: translate(760px,254px); transition: transform 1.5s cubic-bezier(.2,.75,.25,1), opacity .45s ease; }
+#ivFiber { opacity: 0; transform: translate(760px,254px) translateY(-170px); transition: transform 1.6s cubic-bezier(.2,.75,.25,1), opacity .5s ease; }
+#invivoSvg.injecting #ivDrops .iv-drop { animation: ivDrop 1s ease-in infinite; }
+#invivoSvg.injecting #ivMotorTarget { animation: ivTargetPulse .65s ease-in-out infinite alternate; }
+@keyframes ivTargetPulse { from { opacity:.35; } to { opacity:1; } }
+.iv-drop { opacity: 0; }
+@keyframes ivDrop { 0% { opacity:0; transform:translateY(-8px); } 35% { opacity:1; } 100% { opacity:0; transform:translateY(25px); } }
+#invivoSvg.light-on #ivGlow { opacity:1; }
+#invivoSvg.light-on #ivLightBeam { opacity:.62 !important; }
+#invivoSvg.twitch #ivMotorTarget { animation: ivTargetPulse .3s ease-in-out 6 alternate; }
+.invivo-caption { position: relative; z-index: 4; }
+.invivo-light-button { position: relative; z-index: 4; }
+@media (max-width:760px) {
+ .invivo-stage { top:230px; width:94vw; }
+ .invivo-skull-image, .invivo-stage > .invivo-svg { width:min(300px,72vw); max-height:300px; }
+}
+#ivSyringe, #ivFiber { transform-box: view-box; transform-origin: 0 0; }
+#ivSyringe, #ivFiber { transform-box: fill-box; transform-origin: 0 0; }
+#ivSyringe { transition: transform 1.5s cubic-bezier(.2,.75,.25,1), opacity .45s ease; }
+#ivFiber { transition: transform 1.6s cubic-bezier(.2,.75,.25,1), opacity .5s ease; }
+
+
+/* MISSION 02 — final visual pass: larger/lower skull, visible tools, larger AP and moving whiskers */
+.invivo-stage {
+  top: 278px !important;
+  width: min(590px, 58vw) !important;
+  gap: 10px !important;
+}
+.invivo-skull-image {
+  width: min(430px, 42vw) !important;
+  max-height: 430px !important;
+  height: auto !important;
+}
+.invivo-stage > .invivo-svg {
+  display: block !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 0 !important;
+  transform: translateX(-50%) !important;
+  width: min(430px, 42vw) !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 1 / 1 !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+#ivSyringe, #ivFiber { transform-box: fill-box; transform-origin: 50% 100%; }
+#ivSyringe { filter: drop-shadow(0 4px 8px rgba(0,0,0,.75)); }
+#ivFiber { filter: drop-shadow(0 3px 8px rgba(40,210,255,.8)); }
+.invivo-light-button {
+  min-height: 54px !important;
+  min-width: 220px !important;
+  padding: 16px 28px !important;
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  letter-spacing: .08em !important;
+  border-radius: 16px !important;
+  box-shadow: 0 0 24px rgba(46,190,255,.3) !important;
+}
+.invivo-ap {
+  width: min(390px, 34vw) !important;
+  right: 3% !important;
+  top: 55% !important;
+  bottom: auto !important;
+  padding: 20px 22px 18px !important;
+  transform: translateY(calc(-50% + 12px)) !important;
+}
+.invivo-ap.show { transform: translateY(-50%) !important; }
+.invivo-ap-svg { width: 100% !important; height: auto !important; min-height: 170px; }
+.invivo-ap-kicker { font-size: 16px !important; }
+.invivo-ap-caption { font-size: 14px !important; }
+.iv-whiskers { transform-box: view-box; transform-origin: 50% 50%; }
+#invivoSvg.light-on #ivWhiskersLeft { animation: ivWhiskerLeft .34s ease-in-out infinite alternate; }
+#invivoSvg.light-on #ivWhiskersRight { animation: ivWhiskerRight .34s ease-in-out infinite alternate; }
+@keyframes ivWhiskerLeft { from { transform: rotate(-2.8deg) translateX(-2px); } to { transform: rotate(2.8deg) translateX(2px); } }
+@keyframes ivWhiskerRight { from { transform: rotate(2.8deg) translateX(2px); } to { transform: rotate(-2.8deg) translateX(-2px); } }
+@media (max-width:760px) {
+  .invivo-stage { top: 252px !important; width: 96vw !important; }
+  .invivo-skull-image, .invivo-stage > .invivo-svg { width: min(360px, 82vw) !important; max-height: none !important; }
+  .invivo-light-button { min-width: 190px !important; min-height: 48px !important; padding: 13px 20px !important; font-size: 14px !important; }
+  .invivo-ap { width: 48vw !important; left: auto !important; right: 2% !important; top: auto !important; bottom: 2% !important; padding: 12px !important; transform: translateY(12px) !important; }
+  .invivo-ap.show { transform: translateY(0) !important; }
+  .invivo-ap-svg { min-height: 120px; }
+  .invivo-ap-kicker { font-size: 13px !important; }
+  .invivo-ap-caption { font-size: 11px !important; }
+}
+
+
+
+
+/* FINAL CELEBRATION SCENE */
+.finale-scene {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 58%, rgba(19, 66, 94, .22), transparent 48%),
+    linear-gradient(145deg, #06101d 0%, #091827 48%, #040b14 100%);
+}
+
+.finale-paper {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-12px);
+  width: min(760px, 82vw);
+  padding: 19px 30px 20px;
+  text-align: center;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+.finale-paper.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.finale-paper .paper-kicker {
+  margin-bottom: 7px;
+}
+
+.finale-paper p {
+  min-height: 3.1em;
+  margin: 0;
+  color: var(--ink);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(19px, 2.15vw, 27px);
+  line-height: 1.38;
+  font-weight: 800;
+}
+
+.finale-image-wrap {
+  position: absolute;
+  left: 50%;
+  top: 250px;
+  transform: translate(-50%, 22px) scale(.88);
+  width: min(440px, 42vw);
+  height: min(420px, 48vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  z-index: 2;
+}
+
+.finale-image-wrap.show {
+  animation: finaleImageReveal .9s cubic-bezier(.18,.8,.25,1) forwards;
+}
+
+.finale-scientists {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 34px rgba(0,0,0,.55));
+}
+
+@keyframes finaleImageReveal {
+  0% { opacity: 0; transform: translate(-50%, 22px) scale(.82); }
+  65% { opacity: 1; transform: translate(-50%, -3px) scale(1.025); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.finale-end {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(250px + min(420px, 48vh) + 14px);
+  text-align: center;
+  color: #e8f6ff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-shadow: 0 4px 18px rgba(0,0,0,.7);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.finale-end.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.invivo-next-button {
+  position: absolute;
+  right: 4%;
+  bottom: 24px;
+  z-index: 8;
+  padding: 13px 24px;
+  border: 1px solid rgba(157, 232, 255, .85);
+  border-radius: 999px;
+  color: #062238;
+  background: linear-gradient(110deg, #d7faff, #65cefa);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(58, 192, 255, .25), 0 5px 16px rgba(0,0,0,.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity .5s ease, transform .5s ease, box-shadow .25s ease;
+}
+
+.invivo-next-button.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.invivo-next-button:hover {
+  box-shadow: 0 0 30px rgba(58, 192, 255, .5), 0 5px 16px rgba(0,0,0,.35);
+}
+
+.invivo-next-button span {
+  margin-left: 7px;
+  font-size: 17px;
+}
+
+@media (max-width: 760px) {
+  .finale-paper {
+    top: 16px;
+    width: 90vw;
+    padding: 14px 16px 15px;
+  }
+
+  .finale-paper p {
+    font-size: clamp(16px, 4vw, 21px);
+  }
+
+  .finale-image-wrap {
+    top: 240px;
+    width: min(360px, 78vw);
+    height: min(360px, 43vh);
+  }
+
+  .finale-end {
+    top: calc(240px + min(360px, 43vh) + 12px);
+    font-size: 25px;
+  }
+
+  .invivo-next-button {
+    right: 18px;
+    bottom: 16px;
+    padding: 12px 20px;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 761px) {
+  .finale-paper {
+    top: 8px;
+    padding: 12px 24px;
+  }
+
+  .finale-image-wrap {
+    top: 185px;
+    height: 42vh;
+  }
+
+  .finale-end {
+    top: calc(185px + 42vh + 8px);
+  }
+}
